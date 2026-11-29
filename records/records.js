@@ -686,8 +686,9 @@ window.RECORDS = [
     "year": 1981,
     "featured": false,
     "release_year": 1981,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4496074073",
-    "discogs_sale_price": 18
+    "excluded": true,
+    "status": "availability unconfirmed",
+    "exclusion_reason": "Previously linked exact Discogs copy absent after complete inventory verification 2026-11-29; availability unconfirmed, not a confirmed sale."
   },
   {
     "artist": "The Mothers",
