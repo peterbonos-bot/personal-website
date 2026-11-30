@@ -459,8 +459,9 @@ window.RECORDS = [
     "year": 1973,
     "featured": false,
     "release_year": 1973,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413262443",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "Miles Davis",
@@ -535,8 +536,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1975,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413242733",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "The Beatles",
@@ -591,8 +593,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1976,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4418530683",
-    "discogs_sale_price": 18
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "George Marsh",
@@ -687,8 +690,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1981,
     "excluded": true,
-    "status": "availability unconfirmed",
-    "exclusion_reason": "Previously linked exact Discogs copy absent after complete inventory verification 2026-11-29; availability unconfirmed, not a confirmed sale."
+    "status": "ordered",
+    "exclusion_reason": "Sold archive confirms an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "The Mothers",
@@ -760,8 +763,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1970,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4496137691",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "Gary Burton, Chick Corea",
@@ -1026,8 +1030,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1950,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4499152896",
-    "discogs_sale_price": 16
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "Bud Powell",
@@ -1269,8 +1274,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1982,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4499375601",
-    "discogs_sale_price": 10
+    "excluded": true,
+    "status": "ordered",
+    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
   },
   {
     "artist": "Paul Simon",
@@ -1378,7 +1384,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": 1976
+    "release_year": 1976,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541372865",
+    "discogs_sale_price": 16
   },
   {
     "artist": "James Gang",
@@ -1448,7 +1456,9 @@ window.RECORDS = [
     "genre": "Classical/New Music",
     "year": null,
     "featured": false,
-    "release_year": 1971
+    "release_year": 1971,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541354250",
+    "discogs_sale_price": 14
   },
   {
     "artist": "Emerson, Lake and Palmer",
@@ -1507,8 +1517,8 @@ window.RECORDS = [
     "title": "The Mysterious Sounds of the Japanese Bamboo Flute",
     "value": 18,
     "sleeve": "VG+",
-    "media": "VG",
-    "url": "https://www.discogs.com/search/?q=Watazumida-Shuso+The+Mysterious+Sounds+of+the+Japanese+Bamboo+Flute+Everest+SDBR+3289&type=release",
+    "media": "VG+",
+    "url": "https://www.discogs.com/release/3297423",
     "note": "Side 2 SD-3289-B; Bell Sound F-FF",
     "catalog": "Everest SDBR 3289",
     "matrix": "",
@@ -1516,7 +1526,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541718309",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "Spike Jones",
@@ -1728,11 +1740,11 @@ window.RECORDS = [
   },
   {
     "artist": "The Ghost Opera",
-    "title": "S/T",
-    "value": 15,
+    "title": "The Ghost Opera",
+    "value": 17.5,
     "sleeve": "VG+",
-    "media": "VG+",
-    "url": "https://www.discogs.com/shop/list?master=1057499-The-Ghost-Opera-Company",
+    "media": "NM",
+    "url": "https://www.discogs.com/release/2651706",
     "note": "",
     "catalog": "",
     "matrix": "",
@@ -1740,7 +1752,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541515404",
+    "discogs_sale_price": 17.5
   },
   {
     "artist": "Weather Report",
@@ -5084,5 +5098,23 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1981
+  },
+  {
+    "artist": "Various Artists",
+    "title": "The Birdland Story",
+    "value": 8,
+    "media": "VG+",
+    "sleeve": "G+",
+    "url": "https://www.discogs.com/release/19352932",
+    "note": "",
+    "catalog": "",
+    "matrix": "",
+    "runout": "",
+    "genre": "Jazz",
+    "year": null,
+    "featured": false,
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541577597",
+    "discogs_sale_price": 8
   }
 ];
