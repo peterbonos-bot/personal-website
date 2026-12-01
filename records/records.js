@@ -1294,8 +1294,9 @@ window.RECORDS = [
     "year": 1986,
     "featured": false,
     "release_year": 1986,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4499425011",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "status": "availability unconfirmed",
+    "exclusion_reason": "Previously linked exact Discogs copy absent after complete inventory verification 2026-12-01; availability unconfirmed, not a confirmed sale."
   },
   {
     "artist": "Rufus Reid Trio",
@@ -1319,8 +1320,8 @@ window.RECORDS = [
   {
     "artist": "Various",
     "title": "The Soul of Jazz Percussion",
-    "value": 19.5,
-    "sleeve": "VG+",
+    "value": 10,
+    "sleeve": "VG",
     "media": "VG+",
     "url": "https://www.discogs.com/release/4510160-Various-The-Soul-Of-Jazz-Percussion",
     "cover": "covers/4510160.jpg",
@@ -1331,7 +1332,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1962
+    "release_year": 1962,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546635759",
+    "discogs_sale_price": 10
   },
   {
     "artist": "John Handy, Ali Akbar Kahn",
@@ -1356,8 +1359,8 @@ window.RECORDS = [
     "artist": "Joseph Spence",
     "title": "Good Morning Mr. Walker",
     "value": 19,
-    "sleeve": "VG+",
-    "media": "VG+",
+    "sleeve": "NM",
+    "media": "NM",
     "url": "https://www.discogs.com/release/15288371-Joseph-Spence-Good-Morning-Mr-Walker?redirected=true",
     "cover": "covers/15288371.jpg",
     "note": "",
@@ -1367,7 +1370,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4545135291",
+    "discogs_sale_price": 17
   },
   {
     "artist": "Musiques De L'Afrique Traditionnelle – Vol. 2",
@@ -1385,8 +1390,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1976,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4541372865",
-    "discogs_sale_price": 16
+    "excluded": true,
+    "status": "removed",
+    "exclusion_reason": "Moved from Catalog to Sold archive with the same exact Discogs listing ID (2026-12-01)."
   },
   {
     "artist": "James Gang",
@@ -1439,7 +1445,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1969
+    "release_year": 1969,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546613154",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "Paul Beaver & Bernard L. Krause",
@@ -1494,7 +1502,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1971
+    "release_year": 1971,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546636488",
+    "discogs_sale_price": 10
   },
   {
     "artist": "Ron Frangipane and His Orchestra",
@@ -1502,7 +1512,7 @@ window.RECORDS = [
     "value": 18,
     "sleeve": "VG+",
     "media": "VG+",
-    "url": "https://www.discogs.com/search/?q=Ron+Frangipane+and+His+Orchestra+The+Music+of+Laura+Nyro+MRL+304&type=release",
+    "url": "https://www.discogs.com/release/3601181",
     "note": "Gatefold; dead wax KY-636-A / KY-637-B",
     "catalog": "MRL 304",
     "matrix": "",
@@ -1510,7 +1520,9 @@ window.RECORDS = [
     "genre": "Other/Miscellaneous",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4527209322",
+    "discogs_sale_price": 10
   },
   {
     "artist": "Watazumida-Shuso",
@@ -1828,7 +1840,7 @@ window.RECORDS = [
   {
     "artist": "Buddy Rich Big Band",
     "title": "Big Band Shout",
-    "value": 20,
+    "value": 7,
     "sleeve": "NM",
     "media": "VG+",
     "url": "https://www.discogs.com/search/?q=Buddy+Rich+Big+Band+Big+Band+Shout+Verve+V6-8712&type=release",
@@ -2004,9 +2016,9 @@ window.RECORDS = [
     "artist": "Gamelan Semar Pegulingan",
     "title": "Gamelan of the Love God",
     "value": 12.5,
-    "sleeve": "VG",
+    "sleeve": "VG+",
     "media": "VG",
-    "url": "https://www.discogs.com/search/?q=Gamelan+Semar+Pegulingan+Gamelan+of+the+Love+God+Nonesuch+H-72046&type=release",
+    "url": "https://www.discogs.com/release/28586221",
     "note": "1972; Side One H-72046-A",
     "catalog": "Nonesuch H-72046",
     "matrix": "",
@@ -2014,7 +2026,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546661106",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "Ramsey Lewis",
@@ -2118,7 +2132,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": 1969
+    "release_year": 1969,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546662306",
+    "discogs_sale_price": 9.99
   },
   {
     "artist": "Bishop Norman Williams",
@@ -2625,7 +2641,9 @@ window.RECORDS = [
     "genre": "Other/Miscellaneous",
     "year": null,
     "featured": false,
-    "release_year": 1975
+    "release_year": 1975,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4547478345",
+    "discogs_sale_price": 6
   },
   {
     "artist": "Andy Narell",
@@ -3003,7 +3021,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": 1977
+    "release_year": 1977,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4546658340",
+    "discogs_sale_price": 5
   },
   {
     "artist": "Bill Evans Featuring Cannonball Adderley",
