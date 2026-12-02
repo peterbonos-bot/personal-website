@@ -1392,7 +1392,7 @@ window.RECORDS = [
     "release_year": 1976,
     "excluded": true,
     "status": "removed",
-    "exclusion_reason": "Moved from Catalog to Sold archive with the same exact Discogs listing ID (2026-12-01)."
+    "exclusion_reason": "Sold and paid on Discogs (listing 4541372865)."
   },
   {
     "artist": "James Gang",
