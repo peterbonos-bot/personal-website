@@ -386,3 +386,6 @@ footer{border-top:1px solid rgba(227,193,90,.2);background:#061722}
 .calendar-event{grid-template-columns:minmax(0,142px) minmax(0,1fr);gap:18px}.event-venue-row{display:grid;grid-template-columns:minmax(0,min(var(--calendar-location-width,18.5rem),calc(100% - 7rem))) max-content;align-items:baseline;column-gap:18px;width:100%}.event-venue-row .tag{min-width:0;max-width:100%;overflow-wrap:anywhere}.event-venue-row .calendar-toggle{margin:0;white-space:nowrap}.event-venue-row .calendar-toggle:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}@media(max-width:700px){.calendar-event{grid-template-columns:1fr;gap:8px}}
 
 @media(max-width:700px){.event-venue-row{grid-template-columns:minmax(0,1fr) max-content;width:min(100%,25rem)}}
+
+.event-address{display:block;margin-top:.2rem;white-space:nowrap}
+@media(max-width:480px){.event-venue-row{grid-template-columns:minmax(0,1fr);row-gap:5px}.event-venue-row .calendar-toggle{justify-self:start}}
