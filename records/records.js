@@ -1391,7 +1391,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1976,
     "excluded": true,
-    "status": "removed",
+    "status": "sold",
     "exclusion_reason": "Sold and paid on Discogs (listing 4541372865)."
   },
   {
@@ -1417,7 +1417,7 @@ window.RECORDS = [
     "artist": "Les McCann & Eddie Harris",
     "title": "Swiss Movement",
     "value": 19,
-    "sleeve": "VG",
+    "sleeve": "VG+",
     "media": "VG",
     "url": "https://www.discogs.com/release/12219523-Les-McCann-Eddie-Harris-Swiss-Movement",
     "cover": "covers/12219523.jpg",
@@ -1428,7 +1428,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1969
+    "release_year": 1969,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4552349670",
+    "discogs_sale_price": 15
   },
   {
     "artist": "Blood, Sweat and Tears",
@@ -1608,7 +1610,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4551472785",
+    "discogs_sale_price": 15
   },
   {
     "artist": "Paul Motian",
@@ -4163,7 +4167,7 @@ window.RECORDS = [
     "value": null,
     "sleeve": "VG",
     "media": "G+",
-    "url": "https://www.discogs.com/search/?q=Dave+Brubeck+Quartet+Time+Further+Out+CS+8490&type=release",
+    "url": "https://www.discogs.com/release/13936086-The-Dave-Brubeck-Quartet-Time-Further-Out-Miro-Reflections",
     "note": "",
     "catalog": "CS 8490",
     "matrix": "",
