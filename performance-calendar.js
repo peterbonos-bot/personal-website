@@ -21,7 +21,7 @@
   {
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
-    "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-06\" data-end-date=\"2026-12-06\"><div class=\"event-date\"><strong>DEC 6</strong><span>3–5 PM</span></div><div class=\"event-info\"><h3>Latkepalooza @ PJCC</h3><div class=\"event-venue-row\"><span class=\"tag\">Peninsula Jewish Community Center · 800 Foster City Blvd., Foster City</span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Celebrate Hanukkah with community, live klezmer music and family activities at PJCC’s annual Latkepalooza.</p><p><strong>Free admission · All ages welcome.</strong></p><p><a class=\"read-further\" href=\"https://www.facebook.com/events/2723593118097347/\" target=\"_blank\" rel=\"noopener\">Facebook event ↗</a></p><p><a class=\"read-further\" href=\"https://pjcc.org/latkepalooza/\" target=\"_blank\" rel=\"noopener\">More information ↗</a></p></div></div></article>",
+    "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-06\" data-end-date=\"2026-12-06\"><div class=\"event-date\"><strong>DEC 6</strong><span>3–5 PM</span></div><div class=\"event-info\"><h3>Orchestra Euphonos at PJCC’s Latkepalooza</h3><div class=\"event-venue-row\"><span class=\"tag\">Peninsula Jewish Community Center · 800 Foster City Blvd., Foster City</span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Celebrate Hanukkah with community, live klezmer music and family activities at PJCC’s annual Latkepalooza.</p><p><strong>Free admission · All ages welcome.</strong></p><p><a class=\"read-further\" href=\"https://www.facebook.com/events/2723593118097347/\" target=\"_blank\" rel=\"noopener\">Facebook event ↗</a></p><p><a class=\"read-further\" href=\"https://pjcc.org/latkepalooza/\" target=\"_blank\" rel=\"noopener\">More information ↗</a></p></div></div></article>",
     "id": "performance-2026-12-06-latkepalooza-with-orchestra-euphonos"
   },
   {
@@ -144,6 +144,19 @@
       }).join('') || '<p>No past performances listed yet.</p>';
     } else {
       list.innerHTML = selected.map(event => event.html).join('') || '<p>New performance dates will be announced soon.</p>';
+    }
+    // Keep the button column aligned, about 30 px beyond the reference title.
+    const referenceTitle = list.querySelector('[data-start-date="2026-12-06"] h3');
+    if (referenceTitle) {
+      const syncButtonColumn = () => {
+        const range = document.createRange();
+        range.selectNodeContents(referenceTitle);
+        const titleWidth = range.getBoundingClientRect().width;
+        if (titleWidth > 0) list.style.setProperty('--calendar-location-width', Math.ceil(titleWidth + 12) + 'px');
+      };
+      syncButtonColumn();
+      if (document.fonts) document.fonts.ready.then(syncButtonColumn);
+      window.addEventListener('resize', syncButtonColumn, { passive: true });
     }
     list.querySelectorAll('.calendar-event').forEach((article, index) => {
       const event = selected[index];
