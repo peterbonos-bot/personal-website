@@ -387,5 +387,5 @@ footer{border-top:1px solid rgba(227,193,90,.2);background:#061722}
 
 @media(max-width:700px){.event-venue-row{grid-template-columns:minmax(0,1fr) max-content;width:min(100%,25rem)}}
 
-.event-address{white-space:nowrap}
+.event-address{display:block;margin-top:.2rem;white-space:nowrap}
 @media(max-width:480px){.event-venue-row{grid-template-columns:minmax(0,1fr);row-gap:5px}.event-venue-row .calendar-toggle{justify-self:start}}
