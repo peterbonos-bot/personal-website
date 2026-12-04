@@ -389,3 +389,6 @@ footer{border-top:1px solid rgba(227,193,90,.2);background:#061722}
 
 .event-address{display:block;margin-top:.2rem;white-space:nowrap}
 @media(max-width:480px){.event-venue-row{grid-template-columns:minmax(0,1fr);row-gap:5px}.event-venue-row .calendar-toggle{justify-self:start}}
+
+/* Keep the calendar title at section scale on the homepage and share page. */
+#calendar .section-head :is(h1,h2){font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.12}
