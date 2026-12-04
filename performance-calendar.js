@@ -25,6 +25,12 @@
     "id": "performance-2026-12-12-hanukkah-celebrations-at-saul-s-deli"
   },
   {
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-09",
+    "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-09\" data-end-date=\"2026-12-09\"><div class=\"event-date\"><strong>DEC 9</strong><span>5–8 PM</span></div><div class=\"event-info\"><h3>Saul Goodman’s Klezmer Brass at Saul’s</h3><div class=\"event-venue-row\"><span class=\"tag\">Saul’s Delicatessen and Restaurant<span class=\"event-address\">1475 Shattuck Ave., Berkeley</span></span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Peter Bonos plays with Saul Goodman’s Klezmer Brass for Chanukah dinner at Saul’s on Wednesday, December 9.</p><p><a class=\"read-further\" href=\"sauls-hanukkah-2026.html\">See the full Chanukah music lineup ↗</a></p></div></div></article>",
+    "id": "performance-2026-12-09-saul-goodmans-klezmer-brass"
+  },
+  {
     "startDate": "2026-12-06",
     "endDate": "2026-12-06",
     "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-06\" data-end-date=\"2026-12-06\"><div class=\"event-date\"><strong>DEC 6</strong><span>3–5 PM</span></div><div class=\"event-info\"><h3>Orchestra Euphonos at PJCC’s Latkepalooza</h3><div class=\"event-venue-row\"><span class=\"tag\">Peninsula Jewish Community Center<span class=\"event-address\">800 Foster City Blvd., Foster City</span></span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Celebrate Hanukkah with community, live klezmer music and family activities at PJCC’s annual Latkepalooza.</p><p><strong>$10 per person or $20 per family · All ages welcome.</strong></p><p><a class=\"read-further\" href=\"https://www.facebook.com/events/2723593118097347/\" target=\"_blank\" rel=\"noopener\">Facebook event ↗</a></p><p><a class=\"read-further\" href=\"https://pjcc.org/event/latkepalooza-2026/\" target=\"_blank\" rel=\"noopener\">PJCC event details and registration ↗</a></p></div></div></article>",
