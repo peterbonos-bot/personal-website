@@ -247,8 +247,9 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4494137228",
-    "discogs_sale_price": 30
+    "excluded": true,
+    "status": "availability unconfirmed",
+    "exclusion_reason": "Exact Discogs listing absent from the complete public inventory checked December 4, 2026. Availability unconfirmed."
   },
   {
     "artist": "Willis Alan Ramsey",
