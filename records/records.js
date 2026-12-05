@@ -248,8 +248,8 @@ window.RECORDS = [
     "featured": true,
     "release_year": null,
     "excluded": true,
-    "status": "availability unconfirmed",
-    "exclusion_reason": "Exact Discogs listing absent from the complete public inventory checked December 4, 2026. Availability unconfirmed."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Willis Alan Ramsey",
