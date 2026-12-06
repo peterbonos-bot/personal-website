@@ -1807,7 +1807,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1957
+    "release_year": 1957,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sold by collection manager."
   },
   {
     "artist": "James Taylor",
