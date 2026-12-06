@@ -461,8 +461,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1973,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Miles Davis",
@@ -538,8 +538,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1975,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "The Beatles",
@@ -595,8 +595,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1976,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "George Marsh",
@@ -691,8 +691,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1981,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Sold archive confirms an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "The Mothers",
@@ -765,8 +765,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1970,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Gary Burton, Chick Corea",
@@ -1032,8 +1032,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1950,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Bud Powell",
@@ -1276,8 +1276,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1982,
     "excluded": true,
-    "status": "ordered",
-    "exclusion_reason": "Moved to Sold archive with an explicit Discogs order; unavailable for new requests (2026-11-30)."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Paul Simon",
@@ -1296,8 +1296,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1986,
     "excluded": true,
-    "status": "availability unconfirmed",
-    "exclusion_reason": "Previously linked exact Discogs copy absent after complete inventory verification 2026-12-01; availability unconfirmed, not a confirmed sale."
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Rufus Reid Trio",
@@ -1807,7 +1807,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1957
+    "release_year": 1957,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sold by collection manager."
   },
   {
     "artist": "James Taylor",
