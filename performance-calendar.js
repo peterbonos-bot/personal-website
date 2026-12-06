@@ -21,7 +21,7 @@
   {
     "startDate": "2026-12-18",
     "endDate": "2026-12-18",
-    "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-18\" data-end-date=\"2026-12-18\"><div class=\"event-date\"><strong>DEC 18</strong><span>7:30 PM doors · 8 PM music</span></div><div class=\"event-info\"><h3>Private Concert &amp; Party</h3><div class=\"event-venue-row\"><span class=\"tag\">Private event</span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Featuring Rowan Katz, Ionela Guzic, Miss Conception, and Izzy Wise.</p><p>Tickets are $35. The address will be shared with paid ticket purchasers.</p></div></div></article>",
+    "html": "<article class=\"calendar-event\" data-start-date=\"2026-12-18\" data-end-date=\"2026-12-18\"><div class=\"event-date\"><strong>DEC 18</strong><span>7:30 PM doors · 8 PM music</span></div><div class=\"event-info\"><h3>Private Concert &amp; Party</h3><div class=\"event-venue-row\"><span class=\"tag\">Private event</span><button class=\"read-more calendar-toggle\" type=\"button\" aria-expanded=\"false\">Read more ↓</button></div><div class=\"event-details\" hidden><p>Featuring Rowan Katz, Ionela Guzic, Miss Conception, and Izzy Wise.</p><p>Tickets are $35. The address will be shared with paid ticket purchasers.</p><p><a class=\"read-further\" href=\"private-concert-dec-18.html\">Event details ↗</a></p></div></div></article>",
     "id": "performance-2026-12-18-private-concert"
   },
   {
