@@ -44,6 +44,14 @@
       <section class="concert-tickets" aria-labelledby="tickets-title">
         <h2 id="tickets-title">Tickets</h2>
         <p>Regular admission is $35. Online sales aren’t open yet.</p>
+        <!-- Activate after Pretix live checkout and the paid-order email have been verified.
+             Remove the surrounding template tags and replace the sales-closed paragraph above. -->
+        <template id="pretix-ticket-sales">
+          <link rel="stylesheet" href="https://pretix.eu/moments-last/12-18-26/widget/v2.css" crossorigin>
+          <script src="https://pretix.eu/widget/v2.en.js" async crossorigin></script>
+          <pretix-widget event="https://pretix.eu/moments-last/12-18-26/"></pretix-widget>
+          <p><a class="pill" href="https://pretix.eu/moments-last/12-18-26/">Buy tickets on Pretix</a></p>
+        </template>
         <p>The address will be emailed after payment is confirmed.</p>
       </section>
     </article>
