@@ -8,22 +8,36 @@
   <link rel="canonical" href="https://peterbonos.com/private-concert-dec-18.html">
   <link rel="stylesheet" href="styles.css?v=20261203-calendar-heading">
   <style>
-    .concert-wrap { max-width: 48rem; padding-top: clamp(2.5rem, 7vw, 5rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
-    .concert-date { color: var(--gold, #efd479); font-weight: 700; margin-bottom: .55rem; }
-    .concert-wrap h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 5.5vw, 3.5rem); line-height: 1.1; }
-    .concert-wrap h2 { margin: 2rem 0 .55rem; font-size: 1.25rem; }
+    .concert-wrap { max-width: 54rem; padding-top: clamp(2.5rem, 7vw, 5rem); padding-bottom: clamp(3rem, 8vw, 6rem); }
+    .concert-header { padding-bottom: clamp(1.5rem, 5vw, 2.75rem); border-bottom: 1px solid var(--line, #416072); }
+    .concert-date { color: var(--gold, #efd479); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .7rem; }
+    .concert-wrap h1 { margin: 0 0 .85rem; font-size: clamp(2.1rem, 5.7vw, 3.6rem); line-height: 1.08; }
+    .concert-header p:last-child { margin: 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.2rem); }
+    .concert-wrap h2 { margin: 2rem 0 .75rem; font-size: clamp(1.35rem, 3vw, 1.7rem); }
     .concert-schedule { margin: 0; padding: 0; list-style: none; }
-    .concert-schedule li { display: grid; grid-template-columns: minmax(6rem, 8.5rem) 1fr; gap: .85rem; padding: .75rem 0; border-bottom: 1px solid var(--line, #416072); }
-    .concert-schedule time, .concert-schedule li > span:first-child { font-weight: 700; }
+    .concert-schedule li { display: grid; grid-template-columns: minmax(8.2rem, 10rem) 1fr; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--line, #416072); }
+    .concert-schedule li > :first-child { color: var(--gold, #efd479); font-weight: 700; }
+    .concert-tickets { margin-top: 2rem; padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--line, #416072); border-radius: 14px; background: rgba(255, 255, 255, .045); }
+    .concert-tickets h2 { margin-top: 0; }
     .concert-tickets p { margin: .4rem 0 0; }
     .concert-tickets .pill { margin-top: .85rem; }
-    .concert-artist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.15rem; }
-    .concert-artist { overflow: hidden; min-width: 0; border: 1px solid var(--line, #416072); border-radius: 13px; background: rgba(0, 0, 0, .12); }
-    .concert-artist img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .concert-artist .izzy-portrait { object-position: center 35%; }
-    .concert-artist-copy { padding: .95rem 1.1rem 1.15rem; }
-    .concert-artist-copy h3 { margin: 0 0 .45rem; font-size: 1.2rem; }
-    .concert-artist-copy p { margin: 0 0 .55rem; }
+    .concert-artists { display: flex; flex-direction: column; gap: 1.1rem; }
+    .concert-artist { display: flex; align-items: center; gap: clamp(1rem, 4vw, 2rem); padding: clamp(.8rem, 2.7vw, 1.25rem); border: 1px solid var(--line, #416072); border-radius: 14px; background: rgba(0, 0, 0, .16); }
+    .concert-portrait { position: relative; width: clamp(10rem, 33%, 15rem); aspect-ratio: 1; flex: none; overflow: hidden; border-radius: 8px; background: #0a1920; }
+    .concert-portrait img { position: absolute; display: block; width: var(--portrait-width, 100%); height: auto; max-width: none; left: 50%; top: 43%; transform: translate(var(--portrait-x, -50%), var(--portrait-y, -40%)); }
+    .concert-portrait.rowan { --portrait-width: 265%; --portrait-x: -52.1%; --portrait-y: -30%; }
+    .concert-portrait.ionela { --portrait-width: 600%; --portrait-x: -46.3%; --portrait-y: -32.4%; }
+    .concert-portrait.miss-conception { --portrait-width: 405%; --portrait-x: -45.4%; --portrait-y: -45.4%; }
+    .concert-portrait.izzy { --portrait-width: 110%; --portrait-x: -46%; --portrait-y: -40%; }
+    .concert-artist-copy { min-width: 0; }
+    .concert-artist-copy h3 { margin: 0 0 .6rem; font-size: clamp(1.3rem, 3.4vw, 1.95rem); line-height: 1.2; }
+    .concert-artist-copy p { margin: 0 0 .85rem; max-width: 50ch; }
+    .concert-artist-copy a { text-underline-offset: .18em; }
+    @media (max-width: 36rem) {
+      .concert-artist { flex-direction: column; align-items: stretch; }
+      .concert-portrait { width: min(100%, 20rem); align-self: center; }
+      .concert-schedule li { grid-template-columns: minmax(7.4rem, 1fr) 1fr; gap: .5rem; }
+    }
   </style>
 </head>
 <body>
@@ -35,7 +49,7 @@
   </nav>
   <main class="performance-calendar">
     <article class="wrap concert-wrap" aria-labelledby="concert-title">
-      <header>
+      <header class="concert-header">
         <p class="concert-date"><time datetime="2026-12-18">Friday, December 18, 2026</time></p>
         <h1 id="concert-title">Private Concert &amp; Party</h1>
         <p>Doors at 7:30 pm · Music at 8 pm · All times Pacific</p>
@@ -65,9 +79,9 @@
       </section>
       <section aria-labelledby="artists-title">
         <h2 id="artists-title">About the artists</h2>
-        <div class="concert-artist-grid">
+        <div class="concert-artists">
           <article class="concert-artist">
-            <img src="images/dec18/rowan-katz.webp" alt="Rowan Katz outdoors in warm sunlight" width="1000" height="667" loading="lazy">
+            <div class="concert-portrait rowan"><img src="images/dec18/rowan-katz.webp" alt="Rowan Katz outdoors in warm sunlight" width="1000" height="667" loading="lazy"></div>
             <div class="concert-artist-copy">
               <h3>Rowan Katz</h3>
               <p>Bay Area vocalist, composer, and music educator Rowan Katz brings Yiddish and Ladino songs into conversation with contemporary songwriting. Their work explores memory and migration through the voice.</p>
@@ -75,7 +89,7 @@
             </div>
           </article>
           <article class="concert-artist">
-            <img src="images/euphonos/orchestra-euphonos-ionela-guzic.jpg" alt="Ionela Guzic singing with Orchestra Euphonos" width="1650" height="827" loading="lazy">
+            <div class="concert-portrait ionela"><img src="images/euphonos/orchestra-euphonos-ionela-guzic.jpg" alt="Ionela Guzic singing with Orchestra Euphonos" width="1650" height="827" loading="lazy"></div>
             <div class="concert-artist-copy">
               <h3>Ionela Guzic</h3>
               <p>Ionela Guzic is an award-winning singer from Romania’s Gorj region. Her repertoire spans Romanian folk songs, contemporary pop, and dance music. She has performed with Peter Bonos and Orchestra Euphonos since 2019.</p>
@@ -83,7 +97,7 @@
             </div>
           </article>
           <article class="concert-artist">
-            <img src="images/dec18/miss-conception.webp" alt="Miss Conception performing with hoops" width="960" height="640" loading="lazy">
+            <div class="concert-portrait miss-conception"><img src="images/dec18/miss-conception.webp" alt="Miss Conception performing with hoops" width="960" height="640" loading="lazy"></div>
             <div class="concert-artist-copy">
               <h3>Miss Conception</h3>
               <p>Miss Conception is the stage name of Sara Nicole Glass, a Kansas City–born poet, emcee, and performance artist. She brings spoken word, hip-hop, and storytelling together with an eye for audience participation.</p>
@@ -91,7 +105,7 @@
             </div>
           </article>
           <article class="concert-artist">
-            <img class="izzy-portrait" src="images/dec18/izzy-wise.webp" alt="Portrait of Izzy Wise in a patterned jacket" width="700" height="1050" loading="lazy">
+            <div class="concert-portrait izzy"><img src="images/dec18/izzy-wise.webp" alt="Portrait of Izzy Wise in a patterned jacket" width="700" height="1050" loading="lazy"></div>
             <div class="concert-artist-copy">
               <h3>Izzy Wise</h3>
               <p>San Francisco DJ, producer, and multi-instrumentalist Izzy Wise draws on dance music from West Africa to the Caribbean, alongside disco, funk, and house. He hosts the Hi Life party and brings live instruments into his sets.</p>
