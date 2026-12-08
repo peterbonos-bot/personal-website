@@ -36,6 +36,7 @@
 </form>
 </section>
 <p class="foot">Private event · Address sent following RSVP and payment confirmation.</p>
+<p class="foot"><a href="mailto:peterbonos@gmail.com?cc=mario%40mariolh.com&amp;subject=Get%20Toasty%21%20%E2%80%94%20December%2018" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact your hosts</a></p>
 </main>
 <script>
 (function(){const guests=document.getElementById('guests'),amount=document.getElementById('amount'),breakdown=document.getElementById('breakdown');function calculate(){const n=Number(guests.value);amount.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n*35);breakdown.textContent=n+' '+(n===1?'guest':'guests')+' × $35';}guests.addEventListener('change',calculate);calculate();document.getElementById('rsvp-form').addEventListener('submit',function(event){event.preventDefault();});})();
