@@ -16,7 +16,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1983,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4406554818",
-    "discogs_sale_price": 75
+    "discogs_sale_price": 70
   },
   {
     "artist": "John Coltrane",
@@ -35,7 +35,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1967,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4413281856",
-    "discogs_sale_price": 50
+    "discogs_sale_price": 30
   },
   {
     "artist": "The Beatles",
@@ -73,7 +73,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1975,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4494102788",
-    "discogs_sale_price": 55
+    "discogs_sale_price": 50
   },
   {
     "artist": "The Indestructible Beat Of Soweto",
@@ -92,7 +92,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1985,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4494103856",
-    "discogs_sale_price": 30
+    "discogs_sale_price": 25
   },
   {
     "artist": "Bill Fontana",
@@ -132,7 +132,7 @@ window.RECORDS = [
     "release_year": 1969,
     "subcategory": "Peter Schickele",
     "discogs_sale_url": "https://www.discogs.com/sell/item/4494105614",
-    "discogs_sale_price": 50
+    "discogs_sale_price": 20
   },
   {
     "artist": "Joseph Bonner",
@@ -385,7 +385,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": null,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4495983692",
-    "discogs_sale_price": 25
+    "discogs_sale_price": 22
   },
   {
     "artist": "Harry Partch",
@@ -442,7 +442,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1977,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4418530047",
-    "discogs_sale_price": 20
+    "discogs_sale_price": 15
   },
   {
     "artist": "Billy Cobham",
@@ -481,7 +481,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1974,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4413284061",
-    "discogs_sale_price": 30
+    "discogs_sale_price": 25
   },
   {
     "artist": "Max Roach featuring Anthony Braxton",
@@ -558,7 +558,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1964,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4496001986",
-    "discogs_sale_price": 18
+    "discogs_sale_price": 14
   },
   {
     "artist": "Roland Kirk",
@@ -917,7 +917,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": null,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499065317",
-    "discogs_sale_price": 18
+    "discogs_sale_price": 17
   },
   {
     "artist": "Chicago",
@@ -1013,7 +1013,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1977,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4413253962",
-    "discogs_sale_price": 20
+    "discogs_sale_price": 18
   },
   {
     "artist": "Ethnic Folkways Library",
@@ -1071,7 +1071,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1980,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499155761",
-    "discogs_sale_price": 20
+    "discogs_sale_price": 15
   },
   {
     "artist": "Samuel A. Grimes",
@@ -1090,7 +1090,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1979,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499157423",
-    "discogs_sale_price": 18
+    "discogs_sale_price": 15
   },
   {
     "artist": "Miles Davis Quintet",
@@ -1182,7 +1182,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1968,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499368536",
-    "discogs_sale_price": 25
+    "discogs_sale_price": 17
   },
   {
     "artist": "Folk Music Of The United States",
@@ -1577,7 +1577,9 @@ window.RECORDS = [
     "genre": "Country/Folk",
     "year": null,
     "featured": false,
-    "release_year": 1973
+    "release_year": 1973,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4581982050",
+    "discogs_sale_price": 10
   },
   {
     "artist": "Barbra Streisand",
@@ -1630,7 +1632,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1978
+    "release_year": 1978,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4582003224",
+    "discogs_sale_price": 16
   },
   {
     "artist": "Cannonball Adderley Quintet",
@@ -1654,9 +1658,9 @@ window.RECORDS = [
   {
     "artist": "Bobby Bridger",
     "title": "Merging of our Minds",
-    "value": 16,
+    "value": 5,
     "sleeve": "VG+",
-    "media": "VG+",
+    "media": "VG",
     "url": "https://www.discogs.com/release/4978291-Bobby-Bridger-Merging-Of-Our-Minds",
     "cover": "covers/4978291.jpg",
     "note": "",
@@ -1666,7 +1670,9 @@ window.RECORDS = [
     "genre": "Country/Folk",
     "year": null,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4581993006",
+    "discogs_sale_price": 5
   },
   {
     "artist": "Art Blakey / Max Roach / Elvin Jones / Philly Joe Jones",
@@ -1683,12 +1689,14 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1973
+    "release_year": 1973,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4581987381",
+    "discogs_sale_price": 14.5
   },
   {
     "artist": "Chicago",
     "title": "III",
-    "value": 16,
+    "value": 5,
     "sleeve": "VG+",
     "media": "VG+",
     "url": "https://www.discogs.com/release/830606-Chicago-Chicago-III",
@@ -1700,7 +1708,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1971
+    "release_year": 1971,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4581994473",
+    "discogs_sale_price": 7
   },
   {
     "artist": "K.R.T. Wasitodipuro",
@@ -1965,7 +1975,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "excluded": true,
+    "status": "removed",
+    "exclusion_reason": "Moved to Kept by Keith in the collection spreadsheet."
   },
   {
     "artist": "Various",
@@ -2758,8 +2771,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1974,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4418534427",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sale in the collection spreadsheet."
   },
   {
     "artist": "Andy Narell",
@@ -3648,7 +3662,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1962,
-    "sale_status": "For Sale"
+    "sale_status": "For Sale",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sale in the collection spreadsheet."
   },
   {
     "artist": "Elton John",
@@ -4109,7 +4126,7 @@ window.RECORDS = [
     "release_year": null,
     "subcategory": "Peter Schickele",
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499379852",
-    "discogs_sale_price": 20
+    "discogs_sale_price": 10
   },
   {
     "artist": "Joan Baez",
@@ -4163,7 +4180,10 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sale in the collection spreadsheet."
   },
   {
     "artist": "Dave Brubeck Quartet",
@@ -5114,7 +5134,7 @@ window.RECORDS = [
   {
     "artist": "Fred Raulston",
     "title": "Uncharted Waters",
-    "value": 16,
+    "value": 7.5,
     "media": "VG+",
     "sleeve": "NM",
     "url": "https://www.discogs.com/release/5576399-Fred-Raulston-Uncharted-Waters",
@@ -5125,7 +5145,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1981
+    "release_year": 1981,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4581997197",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "Various Artists",
