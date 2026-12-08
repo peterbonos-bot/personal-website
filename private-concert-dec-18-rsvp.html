@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 *{box-sizing:border-box} body{margin:0;background:#14232b;color:#f7f0e1;font-family:system-ui,-apple-system,sans-serif;line-height:1.5} .rsvp-wrap{max-width:670px;margin:auto;padding:32px 20px 64px}.back{color:#e9c879;text-decoration:none;font-size:.9rem}.event-date{color:#e9c879;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:30px 0 4px}h1{font-family:Georgia,serif;font-size:clamp(3rem,9vw,5rem);line-height:1;margin:0;color:#f5d788} .subtitle{font-family:Georgia,serif;font-size:1.4rem;margin:12px 0}.intro{color:#d1d9da}.form-panel{margin-top:25px;background:#f9f5ec;color:#243239;border-radius:14px;padding:clamp(20px,5vw,36px);box-shadow:0 8px 24px #0003}.form-panel h2{font-family:Georgia,serif;font-size:1.8rem;margin:0 0 8px;color:#243239}.small{font-size:.9rem;color:#526166}.preview{border:1px solid #b89d60;background:#fff0c9;color:#5a4621;padding:12px;border-radius:7px;font-size:.85rem;margin:16px 0 22px}.field{margin:17px 0}.field label{display:block;font-size:.95rem;font-weight:650;margin-bottom:6px}.field input,.field select{display:block;width:100%;min-height:46px;border:1px solid #9caaa9;border-radius:7px;background:#fff;color:#243239;font:inherit;padding:11px}.field select{appearance:auto}.field input:focus,.field select:focus{outline:3px solid #d4ac5b;outline-offset:2px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.check{display:flex;gap:10px;align-items:start;margin:18px 0;font-size:.95rem}.check input{margin-top:5px;width:18px;height:18px;accent-color:#284952}.total{background:#e8ede8;border-radius:9px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:22px 0 10px}.total strong{font-size:1.7rem;white-space:nowrap;color:#243239}.total span{display:block;font-size:.83rem}.submit{display:block;width:100%;border:0;border-radius:8px;background:#284952;color:white;font:inherit;font-weight:700;padding:14px;margin-top:20px}.submit:disabled{opacity:.65;cursor:not-allowed}.foot{font-size:.85rem;color:#bec9c9;text-align:center;margin:20px 0}.form-panel p{line-height:1.5}@media(max-width:500px){.pair{grid-template-columns:1fr;gap:0}.rsvp-wrap{padding-top:22px}}
+.guest-details{border:1px solid #c4cbc7;border-radius:8px;padding:8px 16px;margin:18px 0;min-width:0}.guest-details legend{font-weight:700;padding:0 7px}.guest-details[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -22,12 +23,28 @@
 <p class="small">Limited to 60 preregistered guests</p>
 <p class="preview" role="status"><strong>Registration preview:</strong> The form is not accepting submissions yet. Please do not enter real personal information while previewing.</p>
 <form id="rsvp-form" autocomplete="off">
-<div class="field"><label for="guest-name">Full name *</label><input id="guest-name" name="name" required maxlength="120" placeholder="Your name"></div>
-<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required maxlength="254" placeholder="you@example.com"></div>
-<div class="pair">
-<div class="field"><label for="guests">Number of guests, including you *</label><select id="guests" name="guests" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="9">9 guests</option><option value="10">10 guests</option><option value="11">11 guests</option><option value="12">12 guests</option><option value="13">13 guests</option><option value="14">14 guests</option><option value="15">15 guests</option><option value="16">16 guests</option><option value="17">17 guests</option><option value="18">18 guests</option><option value="19">19 guests</option><option value="20">20 guests</option><option value="21">21 guests</option><option value="22">22 guests</option><option value="23">23 guests</option><option value="24">24 guests</option><option value="25">25 guests</option><option value="26">26 guests</option><option value="27">27 guests</option><option value="28">28 guests</option><option value="29">29 guests</option><option value="30">30 guests</option><option value="31">31 guests</option><option value="32">32 guests</option><option value="33">33 guests</option><option value="34">34 guests</option><option value="35">35 guests</option><option value="36">36 guests</option><option value="37">37 guests</option><option value="38">38 guests</option><option value="39">39 guests</option><option value="40">40 guests</option><option value="41">41 guests</option><option value="42">42 guests</option><option value="43">43 guests</option><option value="44">44 guests</option><option value="45">45 guests</option><option value="46">46 guests</option><option value="47">47 guests</option><option value="48">48 guests</option><option value="49">49 guests</option><option value="50">50 guests</option><option value="51">51 guests</option><option value="52">52 guests</option><option value="53">53 guests</option><option value="54">54 guests</option><option value="55">55 guests</option><option value="56">56 guests</option><option value="57">57 guests</option><option value="58">58 guests</option><option value="59">59 guests</option><option value="60">60 guests</option></select></div>
-<div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" maxlength="40" placeholder="Phone number"></div>
-</div>
+<div class="field"><label for="guests">Number of guests, including you *</label><select id="guests" name="guests" required><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></div>
+<fieldset class="guest-details" id="guest-1"><legend>Guest 1 (you)</legend>
+<div class="field"><label for="name-1">Full name *</label><input id="name-1" name="name" required maxlength="120" autocomplete="off" placeholder="Full name"></div>
+<div class="field"><label for="email-1">Email address *</label><input id="email-1" name="email" type="email" required maxlength="254" autocomplete="off" placeholder="Email address"></div>
+<div class="field"><label for="phone-1">Phone number (optional)</label><input id="phone-1" name="phone" type="tel" maxlength="40" autocomplete="off" placeholder="Phone number"></div>
+</fieldset>
+<fieldset class="guest-details" id="guest-2" hidden disabled><legend>Guest 2</legend>
+<div class="field"><label for="name-2">Full name *</label><input id="name-2" name="guest_2_name" required maxlength="120" autocomplete="off" placeholder="Full name"></div>
+<div class="field"><label for="email-2">Email address *</label><input id="email-2" name="guest_2_email" type="email" required maxlength="254" autocomplete="off" placeholder="Email address"></div>
+<div class="field"><label for="phone-2">Phone number (optional)</label><input id="phone-2" name="guest_2_phone" type="tel" maxlength="40" autocomplete="off" placeholder="Phone number"></div>
+</fieldset>
+<fieldset class="guest-details" id="guest-3" hidden disabled><legend>Guest 3</legend>
+<div class="field"><label for="name-3">Full name *</label><input id="name-3" name="guest_3_name" required maxlength="120" autocomplete="off" placeholder="Full name"></div>
+<div class="field"><label for="email-3">Email address *</label><input id="email-3" name="guest_3_email" type="email" required maxlength="254" autocomplete="off" placeholder="Email address"></div>
+<div class="field"><label for="phone-3">Phone number (optional)</label><input id="phone-3" name="guest_3_phone" type="tel" maxlength="40" autocomplete="off" placeholder="Phone number"></div>
+</fieldset>
+<fieldset class="guest-details" id="guest-4" hidden disabled><legend>Guest 4</legend>
+<div class="field"><label for="name-4">Full name *</label><input id="name-4" name="guest_4_name" required maxlength="120" autocomplete="off" placeholder="Full name"></div>
+<div class="field"><label for="email-4">Email address *</label><input id="email-4" name="guest_4_email" type="email" required maxlength="254" autocomplete="off" placeholder="Email address"></div>
+<div class="field"><label for="phone-4">Phone number (optional)</label><input id="phone-4" name="guest_4_phone" type="tel" maxlength="40" autocomplete="off" placeholder="Phone number"></div>
+</fieldset>
+<p class="small">Please provide each guest’s contact information with their permission.</p>
 <div class="field"><label for="donation">RSVP type (per guest)</label><select id="donation" name="donation" required><option value="sliding-scale">Sliding scale</option><option value="suggested" selected>Suggested donation</option><option value="higher">Higher contribution</option></select></div>
 <label class="check"><input id="discount" name="discount" type="checkbox" value="yes"><span>I’d like to request a discount.</span></label>
 <div class="field"><label for="promo">Promotion code (optional)</label><input id="promo" name="promo" maxlength="60" placeholder="Enter code"></div>
@@ -39,6 +56,10 @@
 <p class="foot"><a href="mailto:peterbonos@gmail.com?cc=mario%40mariolh.com&amp;subject=Get%20Toasty%21%20%E2%80%94%20December%2018" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Contact your hosts</a></p>
 </main>
 <script>
+const guestCount=document.getElementById("guests");
+function syncGuests(){const count=Number(guestCount.value);for(let i=1;i<=4;i++){const group=document.getElementById("guest-"+i);group.hidden=i>count;group.disabled=i>count;}}
+guestCount.addEventListener("change",syncGuests);
+syncGuests();
 document.getElementById("rsvp-form").addEventListener("submit",function(event){event.preventDefault();});
 </script>
 </body>
