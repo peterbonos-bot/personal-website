@@ -131,8 +131,9 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1969,
     "subcategory": "Peter Schickele",
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4494105614",
-    "discogs_sale_price": 20
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Joseph Bonner",
@@ -422,8 +423,9 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": 1977,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4494167453",
-    "discogs_sale_price": 24
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale."
   },
   {
     "artist": "Jack DeJohnette",
@@ -1182,7 +1184,7 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1968,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4499368536",
-    "discogs_sale_price": 17
+    "discogs_sale_price": 16
   },
   {
     "artist": "Folk Music Of The United States",
