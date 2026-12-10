@@ -1586,9 +1586,9 @@ window.RECORDS = [
   {
     "artist": "Barbra Streisand",
     "title": "What About Today?",
-    "value": 16.25,
+    "value": 3.5,
     "sleeve": "VG+",
-    "media": "VG+",
+    "media": "VG",
     "url": "https://www.discogs.com/release/2289489-Barbra-Streisand-What-About-Today",
     "cover": "covers/2289489.jpg",
     "note": "",
@@ -1753,7 +1753,7 @@ window.RECORDS = [
   {
     "artist": "Blackearth Percussion Group",
     "title": "",
-    "value": 15,
+    "value": 17.5,
     "sleeve": "VG+",
     "media": "VG+",
     "url": "https://www.discogs.com/release/1981635-Blackearth-Percussion-Group-Albright-Bertoncini-Cage-Harrison-Miller",
@@ -1765,7 +1765,9 @@ window.RECORDS = [
     "genre": "Classical/New Music",
     "year": null,
     "featured": false,
-    "release_year": 1974
+    "release_year": 1974,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592269283",
+    "discogs_sale_price": 17.5
   },
   {
     "artist": "The Ghost Opera",
@@ -1827,8 +1829,8 @@ window.RECORDS = [
   {
     "artist": "James Taylor",
     "title": "Sweet Baby James",
-    "value": 15,
-    "sleeve": "G+",
+    "value": 7,
+    "sleeve": "VG",
     "media": "VG",
     "url": "https://www.discogs.com/release/1708761",
     "cover": "covers/1708761.jpg",
@@ -1839,7 +1841,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": 1970,
     "featured": false,
-    "release_year": 1970
+    "release_year": 1970,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592267066",
+    "discogs_sale_price": 7
   },
   {
     "artist": "Herb Alpert & the Tijuana Brass",
@@ -1986,7 +1990,7 @@ window.RECORDS = [
     "artist": "Various",
     "title": "The Thelonius Monk Memorial Album",
     "value": 13.5,
-    "sleeve": "VG+",
+    "sleeve": "VG",
     "media": "VG",
     "url": "https://www.discogs.com/release/3579995-Thelonious-Monk-The-Thelonious-Monk-Memorial-Album",
     "cover": "covers/3579995.jpg",
@@ -1997,7 +2001,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1982
+    "release_year": 1982,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592389613",
+    "discogs_sale_price": 8.8
   },
   {
     "artist": "John Bergamo",
@@ -2138,7 +2144,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1973
+    "release_year": 1973,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592387774",
+    "discogs_sale_price": 5
   },
   {
     "artist": "Gendèr Wayang From Teges Kanyinan, Pilatan, Bali*",
@@ -2210,12 +2218,14 @@ window.RECORDS = [
     "genre": "Classical/New Music",
     "year": null,
     "featured": false,
-    "release_year": 1977
+    "release_year": 1977,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592379050",
+    "discogs_sale_price": 10
   },
   {
     "artist": "Peter Schickele",
     "title": "Music of Peter Schickele",
-    "value": 10,
+    "value": 7.5,
     "sleeve": "VG+",
     "media": "VG+",
     "url": "https://www.discogs.com/release/7104084-Peter-Schickele-Music-Of-Peter-Schickele",
@@ -2228,7 +2238,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1979,
-    "subcategory": "Peter Schickele"
+    "subcategory": "Peter Schickele",
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592393213",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "The Nonesuch Explorer",
@@ -2245,7 +2257,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": 1971
+    "release_year": 1971,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592386850",
+    "discogs_sale_price": 10
   },
   {
     "artist": "The New Jersey Percussion Ensemble, Raymond DesRoches*, Varèse*, Colgrass*, Cowell*, Saperstein*, Oak*",
@@ -2303,7 +2317,7 @@ window.RECORDS = [
   {
     "artist": "The Rascals",
     "title": "Greatest Hits",
-    "value": 10,
+    "value": 5,
     "sleeve": "VG",
     "media": "VG",
     "url": "https://www.discogs.com/release/535818-The-Rascals-Time-Peace-The-Rascals-Greatest-Hits",
@@ -2315,7 +2329,9 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": null,
     "featured": false,
-    "release_year": 1969
+    "release_year": 1969,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592387333",
+    "discogs_sale_price": 5
   },
   {
     "artist": "Mr. Acker Bilk",
@@ -2440,7 +2456,7 @@ window.RECORDS = [
   {
     "artist": "Walter Carlos",
     "title": "Clockwork Orange",
-    "value": 9,
+    "value": 5,
     "sleeve": "G+",
     "media": "G+",
     "url": "https://www.discogs.com/release/4391060-Walter-Carlos-Walter-Carlos-Clockwork-Orange",
@@ -2452,7 +2468,9 @@ window.RECORDS = [
     "genre": "Classical/New Music",
     "year": null,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592394095",
+    "discogs_sale_price": 6
   },
   {
     "artist": "Todd Rundgren's Utopia",
@@ -2512,8 +2530,8 @@ window.RECORDS = [
     "artist": "Neil Young",
     "title": "Harvest",
     "value": 8,
-    "sleeve": "G+",
-    "media": "VG",
+    "sleeve": "VG",
+    "media": "G+",
     "url": "https://www.discogs.com/release/21877843-Neil-Young-Harvest",
     "cover": "covers/21877843.jpg",
     "note": "",
@@ -2628,7 +2646,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1977
+    "release_year": 1977,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592381285",
+    "discogs_sale_price": 5
   },
   {
     "artist": "Various",
@@ -4845,7 +4865,7 @@ window.RECORDS = [
   {
     "artist": "Golden Rain - Music of Bali",
     "title": "Ketjak: The Ramayana Monkey Chant",
-    "value": 9,
+    "value": 9.5,
     "media": "VG+",
     "sleeve": "VG",
     "url": "https://www.discogs.com/release/12101346-Various-Golden-Rain-Balinese-Gamelan-Music-Ketjak-The-Ramayana-Monkey-Chant",
@@ -4857,7 +4877,9 @@ window.RECORDS = [
     "genre": "World Music/International",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592379740",
+    "discogs_sale_price": 9.5
   },
   {
     "artist": "The Wilburn Brothers",
@@ -5000,7 +5022,7 @@ window.RECORDS = [
   {
     "artist": "Fred Raulston",
     "title": "Open Stream",
-    "value": 11.24,
+    "value": 7.5,
     "media": "NM",
     "sleeve": "NM",
     "url": "https://www.discogs.com/release/5576389-Fred-Raulston-Open-Stream",
@@ -5011,7 +5033,9 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1979
+    "release_year": 1979,
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4592377547",
+    "discogs_sale_price": 7.5
   },
   {
     "artist": "Professor Terry's Circus Band Extraordináire, Keith Terry",
