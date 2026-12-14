@@ -385,8 +385,8 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4495983692",
-    "discogs_sale_price": 22
+    "excluded": true,
+    "exclusion_reason": "Availability unconfirmed (2026-12-14)"
   },
   {
     "artist": "Harry Partch",
@@ -1072,8 +1072,8 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1980,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4499155761",
-    "discogs_sale_price": 15
+    "excluded": true,
+    "exclusion_reason": "Availability unconfirmed (2026-12-14)"
   },
   {
     "artist": "Samuel A. Grimes",
