@@ -210,8 +210,9 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": 1969,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4494125801",
-    "discogs_sale_price": 8
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Steve Reich",
@@ -386,7 +387,8 @@ window.RECORDS = [
     "featured": true,
     "release_year": null,
     "excluded": true,
-    "exclusion_reason": "Availability unconfirmed (2026-12-14)"
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)",
+    "status": "sold"
   },
   {
     "artist": "Harry Partch",
@@ -748,7 +750,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Sergio Mendes",
@@ -880,8 +885,9 @@ window.RECORDS = [
     "year": 1970,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4496123384",
-    "discogs_sale_price": 10
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Palghat Raghu, V. V. Subramaniam*, K. V. Narayanaswamy",
@@ -1073,7 +1079,8 @@ window.RECORDS = [
     "featured": false,
     "release_year": 1980,
     "excluded": true,
-    "exclusion_reason": "Availability unconfirmed (2026-12-14)"
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)",
+    "status": "sold"
   },
   {
     "artist": "Samuel A. Grimes",
@@ -1413,8 +1420,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1971,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518592827",
-    "discogs_sale_price": 18
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Les McCann & Eddie Harris",
@@ -1673,8 +1681,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1972,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4581993006",
-    "discogs_sale_price": 5
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Art Blakey / Max Roach / Elvin Jones / Philly Joe Jones",
@@ -1784,8 +1793,8 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4541515404",
-    "discogs_sale_price": 17.5
+    "excluded": true,
+    "exclusion_reason": "Availability unconfirmed (2026-12-16)"
   },
   {
     "artist": "Weather Report",
@@ -2469,8 +2478,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1972,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4592394095",
-    "discogs_sale_price": 6
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Todd Rundgren's Utopia",
@@ -2541,7 +2551,10 @@ window.RECORDS = [
     "genre": "Rock/Pop",
     "year": 1972,
     "featured": false,
-    "release_year": 1972
+    "release_year": 1972,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Bobby Hutcherson",
@@ -2666,8 +2679,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1973,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518594702",
-    "discogs_sale_price": 6
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "National Lampoon",
@@ -2737,8 +2751,9 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1973,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518596661",
-    "discogs_sale_price": 7
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed in collection spreadsheet (2026-12-16)"
   },
   {
     "artist": "Ira Sullivan",
