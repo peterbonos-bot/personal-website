@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Shop vinyl, CDs, and cassettes from Peter Bonos and Keith Terry.">
+<meta name="description" content="Shop vinyl, CDs, and cassettes at Moments Last.">
 <title>Moments Last Virtual Record Store</title>
 <style>
 :root {
@@ -31,19 +31,19 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .wrap { padding: 1.75rem 6vw 4rem; }
 .collection-panel { margin: 0 0 2rem; }
 .collection-panel h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.2; }
-.featured, .keith-picks, .records { display: grid; gap: .8rem; }
+.featured, .records { display: grid; gap: .8rem; }
 .featured { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 34rem); margin-bottom: 1rem; }
 .featured:empty { display: none; }
 .featured img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--card); }
-.keith-picks, .records { list-style: none; padding: 0; margin: .8rem 0 1.2rem; }
-.keith-picks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); max-width: 55rem; }
+.records { list-style: none; padding: 0; margin: .8rem 0 1.2rem; }
+
 .records { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
-.record, .keith-picks li { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: .75rem; }
-.record h2, .keith-picks h3 { margin: .55rem 0 .2rem; font-size: 1.12rem; line-height: 1.25; }
-.record p, .keith-picks p { margin: 0; color: var(--muted); font-size: .9rem; }
-.artwork, .keith-cover { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: .35rem; border: 0; background: linear-gradient(135deg, #302926, #253638); color: var(--muted); }
+.record { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: .75rem; }
+.record h2 { margin: .55rem 0 .2rem; font-size: 1.12rem; line-height: 1.25; }
+.record p { margin: 0; color: var(--muted); font-size: .9rem; }
+.artwork { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: .35rem; border: 0; background: linear-gradient(135deg, #302926, #253638); color: var(--muted); }
 .artwork:is(button) { cursor: zoom-in; }
-.artwork img, .keith-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .65rem; padding: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 7px; }
 .toolbar > div { flex: 1 1 8rem; }
 .toolbar > .search-field { flex: 2 1 15rem; }
@@ -72,7 +72,7 @@ dialog::backdrop { background: #000c; }
 #request-items { list-style: none; padding: 0; }
 #request-items li { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
 @media (min-width: 30rem) and (max-width: 38rem) {
-  .records, .keith-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
 </head>
@@ -82,22 +82,16 @@ dialog::backdrop { background: #000c; }
   <div class="hero-copy">
     <h3 id="page-title">Moments last</h3>
     <h4>Virtual record store</h4>
-    <p>Vinyl, CDs, and cassettes from the collections of Peter Bonos and Keith Terry.</p>
+    <p>Shop vinyl, CDs, and cassettes.</p>
   </div>
 </header>
 <nav class="store-nav" aria-label="Store">
-  <a href="#peter">Peter’s collection</a>
-  <a href="#keith">Keith’s collection</a>
+  <a href="#catalog">Browse records</a>
   <a href="https://www.discogs.com/seller/moments_last/profile">Shop on Discogs</a>
 </nav>
 <main class="wrap">
-  <section id="keith" class="collection-panel" aria-labelledby="keith-heading"><h2 id="keith-heading">Keith Terry’s collection</h2><ul class="keith-picks">
-<li><div class="keith-cover"><img src="https://peterbonos-bot.github.io/keith-terry-records/covers/10595158.jpg" alt="" loading="lazy"></div><h3>At Fillmore</h3><p>Miles Davis</p><a class="sale-link" href="https://www.discogs.com/sell/item/4413288897">View on Discogs</a></li>
-<li><div class="keith-cover"><img src="https://peterbonos-bot.github.io/keith-terry-records/covers/4003528.jpg" alt="" loading="lazy"></div><h3>Mercy, Mercy, Mercy! Live at the Club</h3><p>Cannonball Adderley Quintet</p><a class="sale-link" href="https://www.discogs.com/sell/item/4413245601">View on Discogs</a></li>
-<li><div class="keith-cover"><img src="https://peterbonos-bot.github.io/keith-terry-records/covers/498592.jpg" alt="" loading="lazy"></div><h3>Pictures</h3><p>Jack DeJohnette</p><a class="sale-link" href="https://www.discogs.com/sell/item/4418530047">View on Discogs</a></li>
-</ul><a href="https://peterbonos.com/records/" class="store-button">Shop Keith’s full catalog</a></section>
-  <section id="peter" class="collection-panel" aria-labelledby="peter-heading">
-    <h2 id="peter-heading">Peter Bonos’s collection</h2>
+  <section id="catalog" class="collection-panel" aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Browse the collection</h2>
     <div id="featured" class="featured" aria-hidden="true"></div>
     <div class="toolbar">
       <div class="search-field">
@@ -112,14 +106,14 @@ dialog::backdrop { background: #000c; }
       <div><label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select></div>
       <div class="sort-field">
         <label for="sort">Sort by</label>
-        <select id="sort"><option value="inventory">Default order</option><option value="artist">Artist</option><option value="title">Title</option></select>
+        <select id="sort"><option value="artist">Artist A–Z</option><option value="title">Title A–Z</option></select>
       </div>
     </div>
     <div class="request-actions">
       <button id="view-all" type="button">View All Records</button>
       <button id="select-visible" type="button" disabled>Select results</button>
       <button id="open-requests" type="button">View My Requests (0)</button>
-      <a href="https://www.discogs.com/seller/moments_last/profile">Discogs storefront (shared)</a>
+      <a href="https://www.discogs.com/seller/moments_last/profile">Discogs storefront</a>
     </div>
     <p id="status" role="status">Loading records…</p>
     <ul class="records" id="records"></ul>
@@ -154,10 +148,12 @@ dialog::backdrop { background: #000c; }
     <p id="request-status" role="status"></p>
   </section>
 </dialog>
-<script>
+<script data-catalog-root="https://peterbonos-bot.github.io/pb-record_collection/">
 "use strict";
 
-const catalogRoot = "https://peterbonos-bot.github.io/pb-record_collection/";
+const catalogRoot = document.currentScript.dataset.catalogRoot || document.baseURI;
+const recordFeed = "https://peterbonos.com/records/records.js";
+const recordArtRoot = "https://peterbonos-bot.github.io/keith-terry-records/";
 
 const search = document.querySelector("#search");
 const sort = document.querySelector("#sort");
@@ -194,7 +190,7 @@ function normalize(text) {
 
 function coverImage(record, lazy) {
   const image = document.createElement("img");
-  image.src = new URL(record.file, catalogRoot).href;
+  image.src = record.file;
   image.alt = "";
   image.width = record.width;
   image.height = record.height;
@@ -205,7 +201,7 @@ function coverImage(record, lazy) {
 
 function showCover(record) {
   const image = detail.querySelector("img");
-  image.src = new URL(record.file, catalogRoot).href;
+  image.src = record.file;
   image.alt = `Front cover of ${record.title}`;
   detail.querySelector("h2").textContent = record.title;
   detail.querySelector(".detail-artist").textContent = [record.artist, record.format, record.catalog].filter(Boolean).join(" · ");
@@ -269,42 +265,83 @@ function render() {
     (!media.value || record.media === media.value) &&
     (!genre.value || record.genres.includes(genre.value)) &&
     terms.every(term => record.searchText.includes(term)));
-  if (sort.value !== "inventory") {
-    const key = sort.value;
-    visible.sort((a, b) => collator.compare(a[key], b[key]) || a.id - b.id);
-  }
+  const key = sort.value;
+  visible.sort((a, b) => collator.compare(a[key], b[key]) || a.id - b.id);
   records.replaceChildren(...visible.map(makeCard));
   updateSelection();
   statusLine.textContent = visible.length === 0 ? "No matching records." :
     `${visible.length} ${visible.length === 1 ? "record" : "records"}`;
 }
 
+async function fetchCatalog(url, asText = false) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Catalog request returned ${response.status}`);
+  return asText ? response.text() : response.json();
+}
+
+function loadListedRecords(feed) {
+  // The collection site publishes a JSON array wrapped in a window assignment.
+  const json = feed.match(/^\s*window\.RECORDS\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)?.[1];
+  if (!json) throw new Error("Unexpected record feed format");
+
+  return JSON.parse(json).flatMap(record => {
+    const listingId = record.discogs_sale_url?.match(/^https:\/\/www\.discogs\.com\/sell\/item\/(\d+)\/?$/)?.[1];
+    if (!listingId) return [];
+
+    const format = /^(?:HD)?CD$/i.test(record.format || "") ? "CD" : "Vinyl";
+    return [{
+      id: Number(listingId),
+      artist: record.artist,
+      title: record.title,
+      catalog: record.catalog,
+      format,
+      media: record.format || "LP",
+      genres: record.genre ? [record.genre] : [],
+      listing: record.discogs_sale_url,
+      source: record.url,
+      file: record.cover ? new URL(record.cover, recordArtRoot).href : "",
+      width: 300,
+      height: 300,
+      price: record.discogs_sale_price,
+      featured: record.featured,
+    }];
+  });
+}
+
 async function loadCollection() {
   try {
-    const [response, metadata] = await Promise.all([
-      fetch(new URL("covers.json?v=2", catalogRoot), { cache: "no-cache" }),
-      fetch(new URL("listing-details.json?v=3", catalogRoot), { cache: "no-cache" }),
+    const [data, listingDetails, feed] = await Promise.all([
+      fetchCatalog(new URL("covers.json?v=2", catalogRoot)),
+      fetchCatalog(new URL("listing-details.json?v=3", catalogRoot)),
+      fetchCatalog(recordFeed, true),
     ]);
-    if (!response.ok) throw new Error(`Catalog returned ${response.status}`);
-    if (!metadata.ok) throw new Error(`Metadata returned ${metadata.status}`);
-    const data = await response.json();
-    const listingDetails = await metadata.json();
-    inventory = data.map(record => ({
+    const catalogRecords = data.map(record => ({
       ...record,
       genres: [],
       ...listingDetails[record.id],
-      searchText: normalize(`${record.artist} ${record.title} ${record.catalog}`),
+      file: record.file ? new URL(record.file, catalogRoot).href : "",
     }));
+    const listedRecords = loadListedRecords(feed);
+    // Deduplicate the same Discogs listing while keeping distinct copies.
+    const byListing = new Map([...listedRecords, ...catalogRecords].map(record => [record.id, record]));
+    inventory = [...byListing.values()].map(record => ({
+      ...record,
+      searchText: normalize([record.artist, record.title, record.catalog, ...record.genres].filter(Boolean).join(" ")),
+    }));
+
     selected = new Set(inventory.filter(record => selected.has(record.id)).map(record => record.id));
     const genres = new Set(inventory.flatMap(record => record.genres));
     for (const value of [...genres].sort(collator.compare)) genre.add(new Option(value, value));
     updateMediaOptions();
-    const selections = inventory.filter(record => record.format === "Vinyl" && record.file).slice(0, 3);
-    featured.replaceChildren(...selections.map(record => coverImage(record, false)));
+    const picks = [
+      ...catalogRecords.filter(record => record.format === "Vinyl" && record.file).slice(0, 2),
+      ...listedRecords.filter(record => record.featured && record.file).slice(0, 1),
+    ];
+    featured.replaceChildren(...picks.map(record => coverImage(record, false)));
     render();
   } catch (error) {
     console.error(error);
-    statusLine.textContent = "The collection could not be loaded.";
+    statusLine.textContent = "The collection could not be loaded. Refresh the page or browse on Discogs.";
   }
 }
 
