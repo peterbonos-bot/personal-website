@@ -296,7 +296,7 @@ function makeCard(record) {
   toggle.setAttribute("aria-label", `Request ${record.title}`);
   toggle.addEventListener("click", () => changeSelection([record], !selected.has(record.id)));
   card.append(artwork, title, artist, info);
-  if (record.inBin && record.note) {
+  if (record.note) {
     const note = document.createElement("p");
     note.textContent = record.note;
     card.append(note);
@@ -463,7 +463,7 @@ async function loadCollection() {
     // A public listing already showing an unresolved exact release represents that
     // release in this unified browse view; do not advertise an extra unverified copy.
     for (const {record, index} of activeKeith) {
-      if (representedKeith.has(index)) continue;
+      if (representedKeith.has(index) || listingId(record.discogs_sale_url)) continue;
       const release = releaseId(record.url);
       if (release && shownReleases.has(release) && !listingId(record.discogs_sale_url)) continue;
       // Existing unresolved Mustang Jazz search row: do not imply a second copy.
@@ -471,6 +471,7 @@ async function loadCollection() {
           /^Mustang Jazz$/i.test(record.title) && record.catalog === "LP-1234" &&
           shownReleases.has(11917425)) continue;
       const card = keithCard(record, index);
+      if (release === 38454726 && shownReleases.has(998957)) card.note = "Pressing and availability to be confirmed.";
       // The $5 bin already contains this catalog entry; preserve the bin request ID.
       if (record.catalog === "M 31834" && record.title === "Mahler: Symphony No. 1" &&
           record.artist === "Leonard Bernstein / New York Philharmonic") {
@@ -486,6 +487,7 @@ async function loadCollection() {
     }
     for (const copy of requestOnlyBin) {
       if (byListing.has(copy.id)) continue;
+      if (copy.id === -3 && keith.some(record => record.catalog === "M 31834" && record.title === "Mahler: Symphony No. 1" && record.artist === "Leonard Bernstein / New York Philharmonic")) continue;
       byListing.set(copy.id, {
         price: 5, ...copy, inBin: true, format: "Vinyl", media: "LP", genres: ["Classical/New Music"],
       });
