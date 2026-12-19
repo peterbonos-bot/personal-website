@@ -103,7 +103,7 @@ dialog::backdrop { background: #000c; }
       </div>
       <div class="format-field">
         <label for="format">Format</label>
-        <select id="format"><option value="">All formats</option><option>Vinyl</option><option>CD</option><option>Cassette</option></select>
+        <select id="format"><option value="">All formats</option><option>Vinyl</option><option>CD</option><option>Cassette</option><option>Other</option></select>
       </div>
       <div><label for="media">Media type</label><select id="media"><option value="">All media</option></select></div>
       <div><label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select></div>
@@ -158,6 +158,8 @@ dialog::backdrop { background: #000c; }
 
 const catalogRoot = document.currentScript.dataset.catalogRoot || document.baseURI;
 const recordFeed = "https://peterbonos.com/records/records.js";
+const saleFeed = "https://peterbonos.com/records/discogs-sales-baseline.json";
+const catalogIdBase = -1000000;
 const recordArtRoot = "https://peterbonos-bot.github.io/keith-terry-records/";
 
 const search = document.querySelector("#search");
@@ -283,7 +285,7 @@ function makeCard(record) {
   title.textContent = record.title;
   const artist = document.createElement("p");
   artist.textContent = [record.artist, record.format, record.catalog].filter(Boolean).join(" · ");
-  const price = typeof record.price === "number" ? dollars.format(record.price) : "Price on request";
+  const price = Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request";
   const info = document.createElement("p");
   info.textContent = [...record.genres, price].join(" · ");
   const toggle = document.createElement("button");
@@ -293,12 +295,19 @@ function makeCard(record) {
   toggle.setAttribute("aria-label", `Request ${record.title}`);
   toggle.addEventListener("click", () => changeSelection([record], !selected.has(record.id)));
   card.append(artwork, title, artist, info);
-  if (record.inBin && record.note) {
+  if (record.note) {
     const note = document.createElement("p");
     note.textContent = record.note;
     card.append(note);
   }
   card.append(toggle);
+  if (record.detailUrl && !record.listing) {
+    const link = document.createElement("a");
+    link.className = "sale-link";
+    link.href = record.detailUrl;
+    link.textContent = "View release details";
+    card.append(link);
+  }
   if (record.listing) {
     const link = document.createElement("a");
     link.className = "sale-link";
@@ -331,58 +340,153 @@ async function fetchCatalog(url, asText = false) {
   return asText ? response.text() : response.json();
 }
 
-function loadListedRecords(feed) {
-  // The collection site publishes a JSON array wrapped in a window assignment.
+function listingId(url) {
+  return Number(String(url || "").match(/\/sell\/item\/(\d+)(?:[/?#]|$)/)?.[1]) || null;
+}
+
+function releaseId(url) {
+  return Number(String(url || "").match(/\/(?:sell\/)?release\/(\d+)(?:[-/?#]|$)/)?.[1]) || null;
+}
+
+function asPrice(value) {
+  if (value == null || String(value).trim() === "") return undefined;
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : undefined;
+}
+
+function formatType(media) {
+  if (/cass|tape/i.test(media)) return "Cassette";
+  if (/CD/i.test(media)) return "CD";
+  if (/LP|vinyl|7"|10"|12"|45 RPM|78 RPM/i.test(media)) return "Vinyl";
+  return "Other";
+}
+
+function splitListing(title) {
+  const match = String(title || "").match(/^(.*)\s+\(([^()]*)\)\s*$/);
+  const text = match ? match[1] : String(title || "");
+  const separator = text.indexOf(" - ");
+  const media = match ? match[2].split(",")[0].trim() : "Other";
+  return {
+    artist: separator >= 0 ? text.slice(0, separator) : "Unknown artist",
+    title: separator >= 0 ? text.slice(separator + 3) : text,
+    media: media || "Other",
+    format: formatType(media)
+  };
+}
+
+function readKeithCatalog(feed) {
   const json = feed.match(/^\s*window\.RECORDS\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)?.[1];
   if (!json) throw new Error("Unexpected record feed format");
+  return JSON.parse(json);
+}
 
-  return JSON.parse(json).flatMap(record => {
-    const listingId = record.discogs_sale_url?.match(/^https:\/\/www\.discogs\.com\/sell\/item\/(\d+)\/?$/)?.[1];
-    if (!listingId) return [];
-
-    const format = /^(?:HD)?CD$/i.test(record.format || "") ? "CD" : "Vinyl";
-    return [{
-      id: Number(listingId),
-      artist: record.artist,
-      title: record.title,
-      catalog: record.catalog,
-      format,
-      media: record.format || "LP",
-      genres: record.genre ? [record.genre] : [],
-      listing: record.discogs_sale_url,
-      source: record.url,
-      file: record.cover ? new URL(record.cover, recordArtRoot).href : "",
-      width: 300,
-      height: 300,
-      price: record.discogs_sale_price,
-      featured: record.featured,
-    }];
-  });
+function keithCard(record, index) {
+  const media = record.format || "LP";
+  return {
+    id: catalogIdBase - index,
+    artist: record.artist || "Unknown artist",
+    title: record.title || "Untitled",
+    catalog: record.catalog || "",
+    format: formatType(media),
+    media,
+    genres: record.genre ? [record.genre] : ["Unclassified"],
+    source: /^https?:\/\//.test(record.url || "") ? record.url : "",
+    detailUrl: new URL("record.html?id=" + index, recordFeed).href,
+    file: record.cover ? new URL(record.cover, recordArtRoot).href : "",
+    width: 300,
+    height: 300,
+    price: asPrice(record.value),
+    estimated: true,
+    featured: record.featured
+  };
 }
 
 async function loadCollection() {
   try {
-    const [data, listingDetails, feed] = await Promise.all([
+    const [data, listingDetails, feed, sales] = await Promise.all([
       fetchCatalog(new URL("covers.json?v=2", catalogRoot)),
       fetchCatalog(new URL("listing-details.json?v=3", catalogRoot)),
       fetchCatalog(recordFeed, true),
+      fetchCatalog(saleFeed),
     ]);
-    const catalogRecords = data.map(record => ({
-      ...record,
-      genres: [],
-      ...listingDetails[record.id],
-      file: record.file ? new URL(record.file, catalogRoot).href : "",
-    }));
-    const listedRecords = loadListedRecords(feed);
-    // Deduplicate the same Discogs listing while keeping distinct copies.
-    const byListing = new Map([...listedRecords, ...catalogRecords].map(record => [record.id, record]));
+    const keith = readKeithCatalog(feed);
+    if (sales.seller !== "moments_last" || !Array.isArray(sales.listings) ||
+        !sales.checked_at || sales.listings.some(row => !listingId(row.listing_url)) ||
+        new Set(sales.listings.map(row => listingId(row.listing_url))).size !== sales.listings.length) {
+      throw new Error("Unexpected verified seller inventory");
+    }
+    const coversById = new Map(data.map(record => [record.id, record]));
+    const activeKeith = keith.map((record, index) => ({ record, index })).filter(({record}) => !record.excluded);
+    const excludedListings = new Set(keith.filter(record => record.excluded)
+      .flatMap(record => [listingId(record.discogs_sale_url), listingId(record.url)]).filter(Boolean));
+    const excludedReleases = new Set(keith.filter(record => record.excluded)
+      .map(record => releaseId(record.url)).filter(Boolean));
+    const linkedKeith = new Map(activeKeith.filter(({record}) => listingId(record.discogs_sale_url))
+      .map(entry => [listingId(entry.record.discogs_sale_url), entry]));
+    const byListing = new Map();
+    const representedKeith = new Set();
+    const shownReleases = new Set();
+    for (const sale of sales.listings) {
+      const id = listingId(sale.listing_url);
+      const release = releaseId(sale.release_url);
+      const match = linkedKeith.get(id);
+      if (excludedListings.has(id) || (!match && excludedReleases.has(release))) continue;
+      if (match && releaseId(match.record.url) && releaseId(match.record.url) !== release) continue;
+      const manifest = coversById.get(id);
+      const art = manifest && releaseId(manifest.source) === release ? manifest : null;
+      const {record, index} = match || {};
+      const base = match ? keithCard(record, index) : splitListing(sale.title);
+      const details = art ? listingDetails[id] || {} : {};
+      const metadata = art ? {
+        artist: art.artist, title: art.title, catalog: art.catalog,
+        format: art.format, ...(details.media ? {media: details.media} : {}),
+        genres: details.genres?.length ? details.genres : base.genres,
+        file: art.file ? new URL(art.file, catalogRoot).href : base.file,
+        width: art.width, height: art.height
+      } : {};
+      byListing.set(id, {
+        ...base, ...metadata, id,
+        artist: metadata.artist || base.artist,
+        title: metadata.title || base.title,
+        genres: metadata.genres || base.genres || ["Unclassified"],
+        source: sale.release_url,
+        listing: "https://www.discogs.com/sell/item/" + id,
+        price: asPrice(sale.price),
+        estimated: false
+      });
+      if (match) representedKeith.add(index);
+      if (release) shownReleases.add(release);
+    }
+    // Include every available Keith catalog release even if not listed on Discogs.
+    // Do not attach a seller URL from a title, uncertain pressing or duplicate match.
+    // A public listing already showing an unresolved exact release represents that
+    // release in this unified browse view; do not advertise an extra unverified copy.
+    for (const {record, index} of activeKeith) {
+      if (representedKeith.has(index) || listingId(record.discogs_sale_url)) continue;
+      const release = releaseId(record.url);
+      if (release && shownReleases.has(release) && !listingId(record.discogs_sale_url)) continue;
+      // Existing unresolved Mustang Jazz search row: do not imply a second copy.
+      if (/^Southern Methodist University Band$/i.test(record.artist) &&
+          /^Mustang Jazz$/i.test(record.title) && record.catalog === "LP-1234" &&
+          shownReleases.has(11917425)) continue;
+      const card = keithCard(record, index);
+      if (release === 38454726 && shownReleases.has(998957)) card.note = "Pressing and availability to be confirmed.";
+      // The $5 bin already contains this catalog entry; preserve the bin request ID.
+      if (record.catalog === "M 31834" && record.title === "Mahler: Symphony No. 1" &&
+          record.artist === "Leonard Bernstein / New York Philharmonic") {
+        Object.assign(card, {id: -3, price: 5, estimated: false, inBin: true});
+      }
+      byListing.set(card.id, card);
+    }
     for (const [id, overrides] of binCopies) {
       const record = byListing.get(id);
       if (record) byListing.set(id, {
-        ...record, inBin: true, discogsPrice: record.price, price: 5, ...overrides,
+        ...record, inBin: true, discogsPrice: record.price, price: 5, estimated: false, ...overrides,
       });
     }
     for (const copy of requestOnlyBin) {
+      if (byListing.has(copy.id)) continue;
+      if (copy.id === -3 && keith.some(record => record.catalog === "M 31834" && record.title === "Mahler: Symphony No. 1" && record.artist === "Leonard Bernstein / New York Philharmonic")) continue;
       byListing.set(copy.id, {
         price: 5, ...copy, inBin: true, format: "Vinyl", media: "LP", genres: ["Classical/New Music"],
       });
@@ -391,15 +495,12 @@ async function loadCollection() {
       ...record,
       searchText: normalize([record.artist, record.title, record.catalog, ...record.genres].filter(Boolean).join(" ")),
     }));
-
     selected = new Set(inventory.filter(record => selected.has(record.id)).map(record => record.id));
     const genres = new Set(inventory.flatMap(record => record.genres));
     for (const value of [...genres].sort(collator.compare)) genre.add(new Option(value, value));
     updateMediaOptions();
-    const picks = [
-      ...catalogRecords.filter(record => record.format === "Vinyl" && record.file).slice(0, 2),
-      ...listedRecords.filter(record => record.featured && record.file).slice(0, 1),
-    ];
+    const picks = inventory.filter(record => record.featured && record.file).slice(0, 3);
+    if (picks.length < 3) picks.push(...inventory.filter(record => record.file && !picks.includes(record)).slice(0, 3 - picks.length));
     featured.replaceChildren(...picks.map(record => coverImage(record, false)));
     render();
   } catch (error) {
@@ -441,8 +542,8 @@ function updateSelection() {
 
 function requestText(list, total) {
   const lines = list.map(record => {
-    const price = typeof record.price === "number" ? dollars.format(record.price) : "Price on request";
-    const link = record.listing || record.source;
+    const price = Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request";
+    const link = record.listing || record.detailUrl || record.source;
     return `- ${record.artist} — ${record.title} (${record.media || record.format}) — ${price}${link ? `\n  ${link}` : ""}`;
   });
   return ["Hi Peter, I’d like to request these records:", ...lines, `Estimated merchandise subtotal: ${total}`,
@@ -455,7 +556,7 @@ function renderRequests() {
   document.querySelector("#request-items").replaceChildren(...list.map(record => {
     const item = document.createElement("li");
     const title = document.createElement("span");
-    title.textContent = `${record.artist} — ${record.title} · ${typeof record.price === "number" ? dollars.format(record.price) : "Price on request"}`;
+    title.textContent = `${record.artist} — ${record.title} · ${Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request"}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "remove-request";
