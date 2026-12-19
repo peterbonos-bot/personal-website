@@ -31,10 +31,7 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .wrap { padding: 1.75rem 6vw 4rem; }
 .collection-panel { margin: 0 0 2rem; }
 .collection-panel h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.2; }
-.featured, .records { display: grid; gap: .8rem; }
-.featured { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 34rem); margin-bottom: 1rem; }
-.featured:empty { display: none; }
-.featured img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--card); }
+.records { display: grid; gap: .8rem; }
 .records { list-style: none; padding: 0; margin: .8rem 0 1.2rem; }
 
 .records { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
@@ -46,7 +43,8 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .65rem; padding: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 7px; }
 .toolbar > div { flex: 1 1 8rem; }
-.toolbar > .search-field { flex: 2 1 15rem; }
+.toolbar > .search-field { flex: 1 1 100%; }
+#search { min-height: 3rem; }
 .toolbar label { display: block; margin-bottom: .25rem; color: var(--muted); }
 input, select, textarea { width: 100%; min-height: 2.7rem; padding: .6rem; background: var(--paper); color: var(--ink); border: 1px solid #697581; border-radius: 5px; font: inherit; }
 input::placeholder { color: var(--muted); }
@@ -95,7 +93,6 @@ dialog::backdrop { background: #000c; }
 <main class="wrap">
   <section id="catalog" class="collection-panel" aria-labelledby="catalog-heading">
     <h2 id="catalog-heading">Browse the collection</h2>
-    <div id="featured" class="featured" aria-hidden="true"></div>
     <div class="toolbar">
       <div class="search-field">
         <label for="search">Search the collection</label>
@@ -167,7 +164,6 @@ const sort = document.querySelector("#sort");
 const format = document.querySelector("#format");
 const records = document.querySelector("#records");
 const statusLine = document.querySelector("#status");
-const featured = document.querySelector("#featured");
 const detail = document.querySelector("dialog");
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 let inventory = [];
@@ -396,8 +392,7 @@ function keithCard(record, index) {
     width: 300,
     height: 300,
     price: asPrice(record.value),
-    estimated: true,
-    featured: record.featured
+    estimated: true
   };
 }
 
@@ -499,9 +494,6 @@ async function loadCollection() {
     const genres = new Set(inventory.flatMap(record => record.genres));
     for (const value of [...genres].sort(collator.compare)) genre.add(new Option(value, value));
     updateMediaOptions();
-    const picks = inventory.filter(record => record.featured && record.file).slice(0, 3);
-    if (picks.length < 3) picks.push(...inventory.filter(record => record.file && !picks.includes(record)).slice(0, 3 - picks.length));
-    featured.replaceChildren(...picks.map(record => coverImage(record, false)));
     render();
   } catch (error) {
     console.error(error);
