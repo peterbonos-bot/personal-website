@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shop vinyl, CDs, and cassettes at Moments Last.">
+<meta name="robots" content="noindex,nofollow">
+<title>Moments Last Virtual Record Store</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f6efe3;
+  --paper: #11151b;
+  --card: #191f27;
+  --accent: #ff956f;
+  --teal: #65c6c9;
+  --muted: #aeb7c3;
+  --line: #303844;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, var(--paper), #162426); color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #f2bd58; outline-offset: 3px; }
+.hero-art { display: block; width: 100%; height: clamp(120px, 17vw, 220px); object-fit: cover; object-position: center 43%; background: var(--paper); }
+.hero-copy { padding: 1.5rem 6vw 2rem; background: linear-gradient(120deg, #141920, #222832 60%, #172b2c); }
+.hero-copy h3 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.65rem); font-weight: 700; line-height: 1.1; }
+.hero-copy h4 { margin: .35rem 0 0; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.25; }
+.hero-copy p { margin: .65rem 0 0; color: var(--muted); }
+.store-nav { display: flex; gap: .65rem 1.5rem; flex-wrap: wrap; align-items: center; padding: .75rem 6vw; background: #14282a; font: 1rem/1.4 system-ui, sans-serif; }
+.store-nav a { color: var(--ink); text-decoration: none; }
+.store-nav a:hover { text-decoration: underline; }
+.wrap { padding: 1.75rem 6vw 4rem; }
+.collection-panel { margin: 0 0 2rem; }
+.collection-panel h2 { margin: 0 0 .8rem; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.2; }
+.featured, .records { display: grid; gap: .8rem; }
+.featured { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 34rem); margin-bottom: 1rem; }
+.featured:empty { display: none; }
+.featured img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--card); }
+.records { list-style: none; padding: 0; margin: .8rem 0 1.2rem; }
+
+.records { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+.record { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: .75rem; }
+.record h2 { margin: .55rem 0 .2rem; font-size: 1.12rem; line-height: 1.25; }
+.record p { margin: 0; color: var(--muted); font-size: .9rem; }
+.artwork { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: .35rem; border: 0; background: linear-gradient(135deg, #302926, #253638); color: var(--muted); }
+.artwork:is(button) { cursor: zoom-in; }
+.artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .65rem; padding: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 7px; }
+.toolbar > div { flex: 1 1 8rem; }
+.toolbar > .search-field { flex: 2 1 15rem; }
+.toolbar label { display: block; margin-bottom: .25rem; color: var(--muted); }
+input, select, textarea { width: 100%; min-height: 2.7rem; padding: .6rem; background: var(--paper); color: var(--ink); border: 1px solid #697581; border-radius: 5px; font: inherit; }
+input::placeholder { color: var(--muted); }
+#status, #bin-note { color: var(--muted); }
+.bin-filter { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.5rem; padding-inline: .35rem; }
+.bin-filter input { width: 1.15rem; min-height: 0; height: 1.15rem; accent-color: var(--teal); }
+.request-actions { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin: .8rem 0; }
+.request-actions button, .request-actions a, .request-toggle, .remove-request, .store-button, .sale-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .45rem .75rem; border: 1px solid #8db3a8; border-radius: 5px;
+  background: #203e35; color: #edf7ee; font: 600 .875rem/1.25 system-ui, sans-serif; text-decoration: none; cursor: pointer;
+}
+.request-actions :is(a,button):hover, .store-button:hover, .sale-link:hover { background: #305746; }
+#open-requests, .request-toggle[aria-pressed="true"] { background: var(--teal); color: #102729; border-color: var(--teal); }
+.request-toggle { width: 100%; margin-top: .6rem; }
+.sale-link { width: 100%; margin-top: .45rem; }
+button:disabled { opacity: .55; cursor: default; }
+dialog { width: min(92vw, 36rem); max-height: 90vh; padding: 0; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 9px; }
+dialog::backdrop { background: #000c; }
+.close { position: absolute; top: .5rem; right: .5rem; width: 2.5rem; height: 2.5rem; cursor: pointer; color: var(--ink); background: var(--card); border: 1px solid #697581; border-radius: 5px; font-size: 1.5rem; }
+.detail-cover { display: block; width: 100%; height: auto; max-height: 65vh; object-fit: contain; }
+.detail-copy, .request-panel { padding: 1.2rem; }
+.detail-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.request-panel h2 { margin: 0 2.5rem .75rem 0; }
+.request-panel label { display: block; margin: .65rem 0 .25rem; }
+#request-items { list-style: none; padding: 0; }
+#request-items li { display: flex; justify-content: space-between; align-items: center; gap: .65rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 30rem) and (max-width: 38rem) {
+  .records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <img class="hero-art" src="https://peterbonos-bot.github.io/keith-terry-records/Jazz%20Records.jpg" alt="Record spines from the Keith Terry collection">
+  <div class="hero-copy">
+    <h3 id="page-title">Moments last</h3>
+    <h4>Virtual record store</h4>
+    <p>Shop vinyl, CDs, and cassettes.</p>
+  </div>
+</header>
+<nav class="store-nav" aria-label="Store">
+  <a href="#catalog">Browse records</a>
+  <a href="?bin=5#catalog">$5 bin</a>
+  <a href="https://www.discogs.com/seller/moments_last/profile">Shop on Discogs</a>
+</nav>
+<main class="wrap">
+  <section id="catalog" class="collection-panel" aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Browse the collection</h2>
+    <div id="featured" class="featured" aria-hidden="true"></div>
+    <div class="toolbar">
+      <div class="search-field">
+        <label for="search">Search the collection</label>
+        <input id="search" type="search" placeholder="Artist, title, or catalog number">
+      </div>
+      <div class="format-field">
+        <label for="format">Format</label>
+        <select id="format"><option value="">All formats</option><option>Vinyl</option><option>CD</option><option>Cassette</option><option>Other</option></select>
+      </div>
+      <div><label for="media">Media type</label><select id="media"><option value="">All media</option></select></div>
+      <div><label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select></div>
+      <div class="sort-field">
+        <label for="sort">Sort by</label>
+        <select id="sort"><option value="artist">Artist A–Z</option><option value="title">Title A–Z</option></select>
+      </div>
+    </div>
+    <div class="request-actions">
+      <button id="view-all" type="button">View All Records</button>
+      <label class="bin-filter"><input id="price-bin" type="checkbox">$5 bin</label>
+      <button id="select-visible" type="button" disabled>Select results</button>
+      <button id="open-requests" type="button">View My Requests (0)</button>
+      <a href="https://www.discogs.com/seller/moments_last/profile">Discogs storefront</a>
+    </div>
+    <p id="bin-note" hidden>LPs $5 or less when requested here. Prices as marked.</p>
+    <p id="status" role="status">Loading records…</p>
+    <ul class="records" id="records"></ul>
+    <noscript>Enable JavaScript to browse the cover gallery.</noscript>
+  </section>
+</main>
+<dialog aria-labelledby="detail-title">
+  <form method="dialog"><button class="close" aria-label="Close cover">×</button></form>
+  <img class="detail-cover" alt="">
+  <div class="detail-copy">
+    <h2 id="detail-title"></h2>
+    <p class="detail-artist"></p>
+    <p class="detail-note" hidden></p>
+    <div class="detail-links">
+      <a class="detail-listing">Discogs listing</a>
+      <a class="detail-source">Artwork source</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="requests" aria-labelledby="requests-title">
+  <form method="dialog"><button class="close" aria-label="Close requests">×</button></form>
+  <section class="request-panel">
+    <h2 id="requests-title">My Requests</h2>
+    <ul id="request-items"></ul>
+    <p id="request-total"></p>
+    <label for="fulfillment">Delivery preference</label>
+    <select id="fulfillment"><option>Pickup</option><option>Shipping</option></select>
+    <label for="request-note">Note for Peter</label>
+    <textarea id="request-note" rows="2"></textarea>
+    <p>Peter will confirm availability and any shipping cost.</p>
+    <div class="request-actions"><button id="copy-request" type="button">Copy request</button><button id="download-request" type="button">Download request</button><a id="email-request">Open email draft</a></div>
+    <p id="request-status" role="status"></p>
+  </section>
+</dialog>
+<script data-catalog-root="https://peterbonos-bot.github.io/pb-record_collection/">
+"use strict";
+
+const catalogRoot = document.currentScript.dataset.catalogRoot || document.baseURI;
+const recordFeed = "https://peterbonos.com/records/records.js";
+const saleFeed = "https://peterbonos.com/records/discogs-sales-baseline.json";
+const catalogIdBase = -1000000;
+const recordArtRoot = "https://peterbonos-bot.github.io/keith-terry-records/";
+
+const search = document.querySelector("#search");
+const sort = document.querySelector("#sort");
+const format = document.querySelector("#format");
+const records = document.querySelector("#records");
+const statusLine = document.querySelector("#status");
+const featured = document.querySelector("#featured");
+const detail = document.querySelector("dialog");
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+let inventory = [];
+let visible = [];
+const media = document.querySelector("#media");
+const genre = document.querySelector("#genre");
+const selectVisible = document.querySelector("#select-visible");
+const openRequests = document.querySelector("#open-requests");
+const requests = document.querySelector("#requests");
+const fulfillment = document.querySelector("#fulfillment");
+const noteField = document.querySelector("#request-note");
+const email = document.querySelector("#email-request");
+const copy = document.querySelector("#copy-request");
+const download = document.querySelector("#download-request");
+const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const selectionKey = "pb-record-requests-v1";
+// Direct-request prices for the copies selected for the $5 bin.
+const binCopies = new Map([
+  [4424895027, {}],
+  [4424897130, {}],
+  [4499379852, {}],
+  [4424898360, { price: 2, note: "F vinyl / VG sleeve. This copy has a locked groove." }],
+  [4424901906, { title: "Noël", catalog: "VSD 79230" }],
+  [4424903499, {}],
+]);
+const requestOnlyBin = [
+  { id: -1, artist: "P.D.Q. Bach", title: "Black Forest Bluegrass" },
+  { id: -2, artist: "The Louisville Orchestra / Jorge Mester", title: "Three Views from The Open Window", catalog: "LS-691" },
+  { id: -3, artist: "Leonard Bernstein / New York Philharmonic", title: "Mahler: Symphony No. 1", catalog: "M 31834" },
+  { id: -4, artist: "P.D.Q. Bach", title: "The Wurst of P.D.Q. Bach", price: 2 },
+];
+const binFilter = document.querySelector("#price-bin");
+const binNote = document.querySelector("#bin-note");
+binFilter.checked = new URL(location.href).searchParams.get("bin") === "5";
+
+function syncBinUrl() {
+  const url = new URL(location.href);
+  if (binFilter.checked) url.searchParams.set("bin", "5");
+  else url.searchParams.delete("bin");
+  if (url.href !== location.href) history.replaceState(history.state, "", url);
+}
+
+function listingLabel(record) {
+  if (record.inBin && record.discogsPrice !== record.price) {
+    return Number.isFinite(record.discogsPrice)
+      ? `Discogs · ${dollars.format(record.discogsPrice)}`
+      : "View Discogs price";
+  }
+  return "View Discogs listing";
+}
+let selected = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(selectionKey));
+  if (Array.isArray(saved)) selected = new Set(saved.filter(Number.isSafeInteger));
+} catch {}
+
+
+function normalize(text) {
+  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function coverImage(record, lazy) {
+  const image = document.createElement("img");
+  image.src = record.file;
+  image.alt = "";
+  image.width = record.width;
+  image.height = record.height;
+  image.decoding = "async";
+  if (lazy) image.loading = "lazy";
+  return image;
+}
+
+function showCover(record) {
+  const image = detail.querySelector("img");
+  image.src = record.file;
+  image.alt = `Front cover of ${record.title}`;
+  detail.querySelector("h2").textContent = record.title;
+  detail.querySelector(".detail-artist").textContent = [record.artist, record.format, record.catalog].filter(Boolean).join(" · ");
+  const note = detail.querySelector(".detail-note");
+  note.textContent = record.note || "";
+  note.hidden = !record.note;
+  const listing = detail.querySelector(".detail-listing");
+  listing.hidden = !record.listing;
+  if (record.listing) {
+    listing.href = record.listing;
+    listing.textContent = listingLabel(record);
+  }
+  const source = detail.querySelector(".detail-source");
+  source.hidden = !record.source;
+  if (record.source) source.href = record.source;
+  detail.showModal();
+}
+
+function makeCard(record) {
+  const card = document.createElement("li");
+  card.className = "record";
+  const artwork = document.createElement(record.file ? "button" : "div");
+  artwork.className = "artwork";
+  if (record.file) {
+    artwork.type = "button";
+    artwork.setAttribute("aria-label", `View cover for ${record.title}`);
+    artwork.append(coverImage(record, true));
+    artwork.addEventListener("click", () => showCover(record));
+  } else {
+    if (record.listing && !record.inBin) {
+      const link = document.createElement("a");
+      link.href = record.listing;
+      link.textContent = listingLabel(record);
+      artwork.append(link);
+    } else {
+      artwork.textContent = record.media || record.format;
+    }
+  }
+  const title = document.createElement("h2");
+  title.textContent = record.title;
+  const artist = document.createElement("p");
+  artist.textContent = [record.artist, record.format, record.catalog].filter(Boolean).join(" · ");
+  const price = Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request";
+  const info = document.createElement("p");
+  info.textContent = [...record.genres, price].join(" · ");
+  const toggle = document.createElement("button");
+  toggle.className = "request-toggle";
+  toggle.type = "button";
+  toggle.dataset.requestId = record.id;
+  toggle.setAttribute("aria-label", `Request ${record.title}`);
+  toggle.addEventListener("click", () => changeSelection([record], !selected.has(record.id)));
+  card.append(artwork, title, artist, info);
+  if (record.inBin && record.note) {
+    const note = document.createElement("p");
+    note.textContent = record.note;
+    card.append(note);
+  }
+  card.append(toggle);
+  if (record.detailUrl && !record.listing) {
+    const link = document.createElement("a");
+    link.className = "sale-link";
+    link.href = record.detailUrl;
+    link.textContent = "View release details";
+    card.append(link);
+  }
+  if (record.listing) {
+    const link = document.createElement("a");
+    link.className = "sale-link";
+    link.href = record.listing;
+    link.textContent = listingLabel(record);
+    card.append(link);
+  }
+  return card;
+}
+
+function render() {
+  const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+  binNote.hidden = !binFilter.checked;
+  visible = inventory.filter(record => (!binFilter.checked || record.inBin) &&
+    (!format.value || record.format === format.value) &&
+    (!media.value || record.media === media.value) &&
+    (!genre.value || record.genres.includes(genre.value)) &&
+    terms.every(term => record.searchText.includes(term)));
+  const key = sort.value;
+  visible.sort((a, b) => collator.compare(a[key], b[key]) || a.id - b.id);
+  records.replaceChildren(...visible.map(makeCard));
+  updateSelection();
+  statusLine.textContent = visible.length === 0 ? "No matching records." :
+    `${visible.length} ${visible.length === 1 ? "record" : "records"}`;
+}
+
+async function fetchCatalog(url, asText = false) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Catalog request returned ${response.status}`);
+  return asText ? response.text() : response.json();
+}
+
+function listingId(url) {
+  return Number(String(url || "").match(/\/sell\/item\/(\d+)(?:[/?#]|$)/)?.[1]) || null;
+}
+
+function releaseId(url) {
+  return Number(String(url || "").match(/\/(?:sell\/)?release\/(\d+)(?:[-/?#]|$)/)?.[1]) || null;
+}
+
+function asPrice(value) {
+  if (value == null || String(value).trim() === "") return undefined;
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : undefined;
+}
+
+function formatType(media) {
+  if (/cass|tape/i.test(media)) return "Cassette";
+  if (/CD/i.test(media)) return "CD";
+  if (/LP|vinyl|7"|10"|12"|45 RPM|78 RPM/i.test(media)) return "Vinyl";
+  return "Other";
+}
+
+function splitListing(title) {
+  const match = String(title || "").match(/^(.*)\s+\(([^()]*)\)\s*$/);
+  const text = match ? match[1] : String(title || "");
+  const separator = text.indexOf(" - ");
+  const media = match ? match[2].split(",")[0].trim() : "Other";
+  return {
+    artist: separator >= 0 ? text.slice(0, separator) : "Unknown artist",
+    title: separator >= 0 ? text.slice(separator + 3) : text,
+    media: media || "Other",
+    format: formatType(media)
+  };
+}
+
+function readKeithCatalog(feed) {
+  const json = feed.match(/^\s*window\.RECORDS\s*=\s*(\[[\s\S]*\])\s*;?\s*$/)?.[1];
+  if (!json) throw new Error("Unexpected record feed format");
+  return JSON.parse(json);
+}
+
+function keithCard(record, index) {
+  const media = record.format || "LP";
+  return {
+    id: catalogIdBase - index,
+    artist: record.artist || "Unknown artist",
+    title: record.title || "Untitled",
+    catalog: record.catalog || "",
+    format: formatType(media),
+    media,
+    genres: record.genre ? [record.genre] : ["Unclassified"],
+    source: /^https?:\/\//.test(record.url || "") ? record.url : "",
+    detailUrl: new URL("record.html?id=" + index, recordFeed).href,
+    file: record.cover ? new URL(record.cover, recordArtRoot).href : "",
+    width: 300,
+    height: 300,
+    price: asPrice(record.value),
+    estimated: true,
+    featured: record.featured
+  };
+}
+
+async function loadCollection() {
+  try {
+    const [data, listingDetails, feed, sales] = await Promise.all([
+      fetchCatalog(new URL("covers.json?v=2", catalogRoot)),
+      fetchCatalog(new URL("listing-details.json?v=3", catalogRoot)),
+      fetchCatalog(recordFeed, true),
+      fetchCatalog(saleFeed),
+    ]);
+    const keith = readKeithCatalog(feed);
+    if (sales.seller !== "moments_last" || !Array.isArray(sales.listings) ||
+        !sales.checked_at || sales.listings.some(row => !listingId(row.listing_url)) ||
+        new Set(sales.listings.map(row => listingId(row.listing_url))).size !== sales.listings.length) {
+      throw new Error("Unexpected verified seller inventory");
+    }
+    const coversById = new Map(data.map(record => [record.id, record]));
+    const activeKeith = keith.map((record, index) => ({ record, index })).filter(({record}) => !record.excluded);
+    const excludedListings = new Set(keith.filter(record => record.excluded)
+      .flatMap(record => [listingId(record.discogs_sale_url), listingId(record.url)]).filter(Boolean));
+    const excludedReleases = new Set(keith.filter(record => record.excluded)
+      .map(record => releaseId(record.url)).filter(Boolean));
+    const linkedKeith = new Map(activeKeith.filter(({record}) => listingId(record.discogs_sale_url))
+      .map(entry => [listingId(entry.record.discogs_sale_url), entry]));
+    const byListing = new Map();
+    const representedKeith = new Set();
+    const shownReleases = new Set();
+    for (const sale of sales.listings) {
+      const id = listingId(sale.listing_url);
+      const release = releaseId(sale.release_url);
+      const match = linkedKeith.get(id);
+      if (excludedListings.has(id) || (!match && excludedReleases.has(release))) continue;
+      if (match && releaseId(match.record.url) && releaseId(match.record.url) !== release) continue;
+      const manifest = coversById.get(id);
+      const art = manifest && releaseId(manifest.source) === release ? manifest : null;
+      const {record, index} = match || {};
+      const base = match ? keithCard(record, index) : splitListing(sale.title);
+      const details = art ? listingDetails[id] || {} : {};
+      const metadata = art ? {
+        artist: art.artist, title: art.title, catalog: art.catalog,
+        format: art.format, ...(details.media ? {media: details.media} : {}),
+        genres: details.genres?.length ? details.genres : base.genres,
+        file: art.file ? new URL(art.file, catalogRoot).href : base.file,
+        width: art.width, height: art.height
+      } : {};
+      byListing.set(id, {
+        ...base, ...metadata, id,
+        artist: metadata.artist || base.artist,
+        title: metadata.title || base.title,
+        genres: metadata.genres || base.genres || ["Unclassified"],
+        source: sale.release_url,
+        listing: "https://www.discogs.com/sell/item/" + id,
+        price: asPrice(sale.price),
+        estimated: false
+      });
+      if (match) representedKeith.add(index);
+      if (release) shownReleases.add(release);
+    }
+    // Include every available Keith catalog release even if not listed on Discogs.
+    // Do not attach a seller URL from a title, uncertain pressing or duplicate match.
+    // A public listing already showing an unresolved exact release represents that
+    // release in this unified browse view; do not advertise an extra unverified copy.
+    for (const {record, index} of activeKeith) {
+      if (representedKeith.has(index)) continue;
+      const release = releaseId(record.url);
+      if (release && shownReleases.has(release) && !listingId(record.discogs_sale_url)) continue;
+      // Existing unresolved Mustang Jazz search row: do not imply a second copy.
+      if (/^Southern Methodist University Band$/i.test(record.artist) &&
+          /^Mustang Jazz$/i.test(record.title) && record.catalog === "LP-1234" &&
+          shownReleases.has(11917425)) continue;
+      const card = keithCard(record, index);
+      // The $5 bin already contains this catalog entry; preserve the bin request ID.
+      if (record.catalog === "M 31834" && record.title === "Mahler: Symphony No. 1" &&
+          record.artist === "Leonard Bernstein / New York Philharmonic") {
+        Object.assign(card, {id: -3, price: 5, estimated: false, inBin: true});
+      }
+      byListing.set(card.id, card);
+    }
+    for (const [id, overrides] of binCopies) {
+      const record = byListing.get(id);
+      if (record) byListing.set(id, {
+        ...record, inBin: true, discogsPrice: record.price, price: 5, estimated: false, ...overrides,
+      });
+    }
+    for (const copy of requestOnlyBin) {
+      if (byListing.has(copy.id)) continue;
+      byListing.set(copy.id, {
+        price: 5, ...copy, inBin: true, format: "Vinyl", media: "LP", genres: ["Classical/New Music"],
+      });
+    }
+    inventory = [...byListing.values()].map(record => ({
+      ...record,
+      searchText: normalize([record.artist, record.title, record.catalog, ...record.genres].filter(Boolean).join(" ")),
+    }));
+    selected = new Set(inventory.filter(record => selected.has(record.id)).map(record => record.id));
+    const genres = new Set(inventory.flatMap(record => record.genres));
+    for (const value of [...genres].sort(collator.compare)) genre.add(new Option(value, value));
+    updateMediaOptions();
+    const picks = inventory.filter(record => record.featured && record.file).slice(0, 3);
+    if (picks.length < 3) picks.push(...inventory.filter(record => record.file && !picks.includes(record)).slice(0, 3 - picks.length));
+    featured.replaceChildren(...picks.map(record => coverImage(record, false)));
+    render();
+  } catch (error) {
+    console.error(error);
+    statusLine.textContent = "The collection could not be loaded. Refresh the page or browse on Discogs.";
+  }
+}
+
+function updateMediaOptions() {
+  const current = media.value;
+  const options = new Set(inventory.filter(record => !format.value || record.format === format.value)
+    .map(record => record.media).filter(Boolean));
+  media.replaceChildren(new Option("All media", ""));
+  for (const value of [...options].sort(collator.compare)) media.add(new Option(value, value));
+  if (options.has(current)) media.value = current;
+}
+
+function changeSelection(list, add) {
+  for (const record of list) {
+    if (add) selected.add(record.id);
+    else selected.delete(record.id);
+  }
+  try { localStorage.setItem(selectionKey, JSON.stringify([...selected])); } catch {}
+  updateSelection();
+  if (requests.open) renderRequests();
+}
+
+function updateSelection() {
+  for (const button of records.querySelectorAll("[data-request-id]")) {
+    const added = selected.has(Number(button.dataset.requestId));
+    button.textContent = added ? "Added ✓ · Remove" : "Add to Request";
+    button.setAttribute("aria-pressed", String(added));
+  }
+  openRequests.textContent = `View My Requests (${selected.size})`;
+  selectVisible.disabled = visible.length === 0;
+  const complete = visible.length > 0 && visible.every(record => selected.has(record.id));
+  selectVisible.textContent = `${complete ? "Deselect" : "Select"} ${visible.length} results`;
+}
+
+function requestText(list, total) {
+  const lines = list.map(record => {
+    const price = Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request";
+    const link = record.listing || record.detailUrl || record.source;
+    return `- ${record.artist} — ${record.title} (${record.media || record.format}) — ${price}${link ? `\n  ${link}` : ""}`;
+  });
+  return ["Hi Peter, I’d like to request these records:", ...lines, `Estimated merchandise subtotal: ${total}`,
+    `Delivery preference: ${fulfillment.value}`, noteField.value.trim()].filter(Boolean).join("\n\n");
+}
+
+function renderRequests() {
+  const list = inventory.filter(record => selected.has(record.id));
+  const subtotal = dollars.format(list.reduce((sum, record) => sum + Math.round((record.price ?? 0) * 100), 0) / 100);
+  document.querySelector("#request-items").replaceChildren(...list.map(record => {
+    const item = document.createElement("li");
+    const title = document.createElement("span");
+    title.textContent = `${record.artist} — ${record.title} · ${Number.isFinite(record.price) ? `${record.estimated ? "Est. " : ""}${dollars.format(record.price)}` : "Price on request"}`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-request";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${record.title}`);
+    remove.addEventListener("click", () => {
+      changeSelection([record], false);
+      (requests.querySelector(".remove-request") || requests.querySelector(".close")).focus();
+    });
+    item.append(title, remove);
+    return item;
+  }));
+  document.querySelector("#request-total").textContent = list.length
+    ? `Estimated subtotal ${subtotal}${list.some(record => typeof record.price !== "number") ? " plus items priced on request" : ""}`
+    : "Your request basket is empty.";
+  const contents = requestText(list, subtotal);
+  const encoded = encodeURIComponent(contents);
+  email.hidden = list.length === 0;
+  copy.disabled = list.length === 0;
+  download.disabled = list.length === 0;
+  download.onclick = () => {
+    const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "record-request.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  email.href = `mailto:peterbonos@gmail.com?subject=Record%20collection%20request&body=${encoded.length <= 6000 ? encoded : encodeURIComponent("Paste your copied record request here.")}`;
+  const status = document.querySelector("#request-status");
+  status.textContent = encoded.length > 6000 ? "For a large request, copy the list and paste it into your email draft." : "";
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(contents);
+      status.textContent = "Request copied.";
+    } catch {
+      status.textContent = "Copy is unavailable. Use the email draft for shorter requests.";
+    }
+  };
+}
+
+search.addEventListener("input", render);
+sort.addEventListener("change", render);
+genre.addEventListener("change", render);
+binFilter.addEventListener("change", () => {
+  syncBinUrl();
+  render();
+});
+media.addEventListener("change", render);
+format.addEventListener("change", () => { updateMediaOptions(); render(); });
+document.querySelector("#view-all").addEventListener("click", () => {
+  search.value = "";
+  binFilter.checked = false;
+  syncBinUrl();
+  format.value = "";
+  media.value = "";
+  genre.value = "";
+  updateMediaOptions();
+  render();
+});
+selectVisible.addEventListener("click", () => changeSelection(visible, !visible.every(record => selected.has(record.id))));
+openRequests.addEventListener("click", () => { renderRequests(); requests.showModal(); });
+fulfillment.addEventListener("change", renderRequests);
+noteField.addEventListener("input", renderRequests);
+loadCollection();
+
+</script>
+</body>
+</html>
