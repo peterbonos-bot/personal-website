@@ -16,7 +16,7 @@ window.RECORDS = [
     "featured": true,
     "release_year": 1983,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4406554818",
-    "discogs_sale_price": 70
+    "discogs_sale_price": 85
   },
   {
     "artist": "John Coltrane",
