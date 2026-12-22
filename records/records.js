@@ -34,8 +34,8 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": 1967,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413281856",
-    "discogs_sale_price": 30
+    "excluded": true,
+    "exclusion_reason": "Availability unconfirmed: exact Discogs listing 4413281856 absent after complete seller inventory check 2026-12-22; not confirmed sold."
   },
   {
     "artist": "The Beatles",
