@@ -154,7 +154,7 @@ dialog::backdrop { background: #000c; }
 "use strict";
 
 const catalogRoot = document.currentScript.dataset.catalogRoot || document.baseURI;
-const recordFeed = "https://peterbonos.com/records/records.js";
+const recordFeed = "https://peterbonos.com/records/records.js?v=sync-20261224-bundle";
 const saleFeed = "https://peterbonos.com/records/discogs-sales-baseline.json";
 const catalogIdBase = -1000000;
 const recordArtRoot = "https://peterbonos-bot.github.io/keith-terry-records/";
@@ -412,8 +412,10 @@ async function loadCollection() {
     }
     const coversById = new Map(data.map(record => [record.id, record]));
     const activeKeith = keith.map((record, index) => ({ record, index })).filter(({record}) => !record.excluded);
-    const excludedListings = new Set(keith.filter(record => record.excluded)
-      .flatMap(record => [listingId(record.discogs_sale_url), listingId(record.url)]).filter(Boolean));
+    // Exact personal sale copies confirmed sold outside Discogs; the verified inventory baseline remains independent.
+    const soldPersonalListings = [4177122861,2512324691,4103135523];
+    const excludedListings = new Set([...soldPersonalListings, ...keith.filter(record => record.excluded)
+      .flatMap(record => [listingId(record.discogs_sale_url), listingId(record.former_discogs_sale_url), listingId(record.url)]).filter(Boolean)]);
     const excludedReleases = new Set(keith.filter(record => record.excluded)
       .map(record => releaseId(record.url)).filter(Boolean));
     const linkedKeith = new Map(activeKeith.filter(({record}) => listingId(record.discogs_sale_url))
