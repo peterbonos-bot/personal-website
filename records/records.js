@@ -580,8 +580,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4495986239",
-    "discogs_sale_price": 18
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4495986239",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4495986239."
   },
   {
     "artist": "Jack DeJohnette's Directions",
@@ -657,8 +659,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4496055899",
-    "discogs_sale_price": 15
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4496055899",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4496055899."
   },
   {
     "artist": "Henry Mancini",
@@ -982,8 +986,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413288897",
-    "discogs_sale_price": 25
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4413288897",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4413288897."
   },
   {
     "artist": "Peter Schickele And His Orchestra",
@@ -1441,8 +1447,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1969,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4552349670",
-    "discogs_sale_price": 15
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4552349670",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4552349670."
   },
   {
     "artist": "Blood, Sweat and Tears",
@@ -1625,8 +1633,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1972,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4551472785",
-    "discogs_sale_price": 15
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4551472785",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4551472785."
   },
   {
     "artist": "Paul Motian",
@@ -1663,8 +1673,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1967,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413245601",
-    "discogs_sale_price": 22.5
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4413245601",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4413245601."
   },
   {
     "artist": "Bobby Bridger",
@@ -1869,7 +1881,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "Buddy Rich Big Band",
@@ -1886,7 +1901,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "sale_status": "For Sale"
+    "sale_status": "For Sale",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "CTI All-Stars",
@@ -1902,7 +1920,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "Leonard Bernstein / New York Philharmonic",
@@ -2012,8 +2033,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1982,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4592389613",
-    "discogs_sale_price": 8.8
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4592389613",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4592389613."
   },
   {
     "artist": "John Bergamo",
@@ -2573,8 +2596,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1978,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4418533812",
-    "discogs_sale_price": 7.5
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4418533812",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4418533812."
   },
   {
     "artist": "The Firesign Theater",
@@ -2772,8 +2797,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1979,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518597183",
-    "discogs_sale_price": 7
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4518597183",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4518597183."
   },
   {
     "artist": "Tito Morano and His Orchestra",
@@ -2828,7 +2855,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": 1981
+    "release_year": 1981,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "Doc Severinsen And His Orchestra",
@@ -2914,8 +2944,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518594399",
-    "discogs_sale_price": 5
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4518594399",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4518594399."
   },
   {
     "artist": "Lionel Hampton",
@@ -3441,7 +3473,10 @@ window.RECORDS = [
     "genre": "Jazz",
     "year": null,
     "featured": false,
-    "release_year": null
+    "release_year": null,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "The Smothers Brothers",
@@ -3633,7 +3668,10 @@ window.RECORDS = [
     "genre": "Country/Folk",
     "year": null,
     "featured": false,
-    "release_year": 1965
+    "release_year": 1965,
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24."
   },
   {
     "artist": "Billy Vaughn",
@@ -3721,8 +3759,10 @@ window.RECORDS = [
     "year": 1970,
     "featured": false,
     "release_year": 1971,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4518592431",
-    "discogs_sale_price": 7
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4518592431",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Sale confirmed by owner on 2026-12-24. Prior exact Discogs listing 4518592431."
   },
   {
     "artist": "Phyllis Diller",
