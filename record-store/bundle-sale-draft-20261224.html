@@ -414,7 +414,7 @@ async function loadCollection() {
     const coversById = new Map(data.map(record => [record.id, record]));
     const activeKeith = keith.map((record, index) => ({ record, index })).filter(({record}) => !record.excluded);
     // Exact personal sale copies confirmed sold outside Discogs; the verified inventory baseline remains independent.
-    const soldPersonalListings = ["4177122861","2512324691","4103135523"];
+    const soldPersonalListings = [4177122861,2512324691,4103135523];
     const excludedListings = new Set([...soldPersonalListings, ...keith.filter(record => record.excluded)
       .flatMap(record => [listingId(record.discogs_sale_url), listingId(record.former_discogs_sale_url), listingId(record.url)]).filter(Boolean)]);
     const excludedReleases = new Set(keith.filter(record => record.excluded)
