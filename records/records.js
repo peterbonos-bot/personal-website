@@ -15,8 +15,9 @@ window.RECORDS = [
     "year": null,
     "featured": true,
     "release_year": 1983,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4406554818",
-    "discogs_sale_price": 85
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sold on eBay 2026-12-24; prior exact Discogs listing 4406554818."
   },
   {
     "artist": "John Coltrane",
