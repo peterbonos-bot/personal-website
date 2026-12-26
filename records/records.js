@@ -1178,8 +1178,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1988,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4499280489",
-    "discogs_sale_price": 10
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed sale in the Keith Terry collection spreadsheet.",
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4499280489"
   },
   {
     "artist": "Bud Powell",
@@ -1758,7 +1760,7 @@ window.RECORDS = [
   {
     "artist": "Aphrodite's Child",
     "title": "666",
-    "value": 15,
+    "value": 40,
     "sleeve": "VG",
     "media": "G",
     "url": "https://www.discogs.com/release/38454726-Aphrodites-Child-666",
@@ -2314,7 +2316,7 @@ window.RECORDS = [
   {
     "artist": "Southern Methodist University Band",
     "title": "Mustang Jazz At the Cotton Bowl",
-    "value": 10,
+    "value": 7.5,
     "sleeve": "VG+",
     "media": "VG+",
     "url": "https://www.discogs.com/release/11917425-Southern-Methodist-University-Band-Mustang-Jazz-At-The-Cotton-Bowl",
