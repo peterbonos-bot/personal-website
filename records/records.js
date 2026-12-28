@@ -5250,5 +5250,24 @@ window.RECORDS = [
     "release_year": null,
     "discogs_sale_url": "https://www.discogs.com/sell/item/4541577597",
     "discogs_sale_price": 8
+  },
+  {
+    "artist": "Various Artists",
+    "title": "The Folk Music Of Africa – Ethiopia / Kenya / Uganda / Rwanda / Tanzania / Zambia / Congo",
+    "value": 75,
+    "media": "NM",
+    "sleeve": "VG+",
+    "url": "https://www.discogs.com/release/30561508",
+    "cover": "",
+    "note": "Recorded by Toshiyuki Ishiko. Japanese Columbia 1971 4-LP box set. NM discs; moderate corner and top-side wear on box. Offers accepted.",
+    "catalog": "EDM-49–52",
+    "matrix": "",
+    "runout": "",
+    "genre": "World Music/International",
+    "format": "4xLP",
+    "year": 1971,
+    "featured": false,
+    "release_year": 1971,
+    "label": "Columbia"
   }
 ];
