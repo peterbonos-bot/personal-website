@@ -1810,8 +1810,8 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": null,
-    "excluded": true,
-    "exclusion_reason": "Availability unconfirmed (2026-12-16)"
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4541515404",
+    "discogs_sale_price": 17.5
   },
   {
     "artist": "Weather Report",
