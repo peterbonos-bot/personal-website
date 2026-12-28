@@ -485,8 +485,10 @@ window.RECORDS = [
     "year": null,
     "featured": false,
     "release_year": 1974,
-    "discogs_sale_url": "https://www.discogs.com/sell/item/4413284061",
-    "discogs_sale_price": 25
+    "former_discogs_sale_url": "https://www.discogs.com/sell/item/4413284061",
+    "excluded": true,
+    "status": "sold",
+    "exclusion_reason": "Confirmed Discogs sale in collection Sold tab, 2026-12-27; prior exact listing 4413284061."
   },
   {
     "artist": "Max Roach featuring Anthony Braxton",
@@ -5268,6 +5270,8 @@ window.RECORDS = [
     "year": 1971,
     "featured": false,
     "release_year": 1971,
-    "label": "Columbia"
+    "label": "Columbia",
+    "discogs_sale_url": "https://www.discogs.com/sell/item/4669202801",
+    "discogs_sale_price": 75
   }
 ];

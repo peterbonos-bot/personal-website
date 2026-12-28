@@ -154,8 +154,8 @@ dialog::backdrop { background: #000c; }
 "use strict";
 
 const catalogRoot = document.currentScript.dataset.catalogRoot || document.baseURI;
-const recordFeed = "https://peterbonos.com/records/records.js?v=sync-20261227-folkbox";
-const saleFeed = "https://peterbonos.com/records/discogs-sales-baseline.json?v=sync-20261227-discogs";
+const recordFeed = "https://peterbonos.com/records/records.js?v=sync-20261227-listing-priority";
+const saleFeed = "https://peterbonos.com/records/discogs-sales-baseline.json?v=sync-20261227-listing-priority";
 const catalogIdBase = -1000000;
 const recordArtRoot = "https://peterbonos-bot.github.io/keith-terry-records/";
 
@@ -212,7 +212,7 @@ function listingLabel(record) {
       ? `Discogs · ${dollars.format(record.discogsPrice)}`
       : "View Discogs price";
   }
-  return "View Discogs listing";
+  return "Buy this copy on Discogs";
 }
 let selected = new Set();
 try {
@@ -252,8 +252,9 @@ function showCover(record) {
     listing.textContent = listingLabel(record);
   }
   const source = detail.querySelector(".detail-source");
-  source.hidden = !record.source;
-  if (record.source) source.href = record.source;
+  source.hidden = Boolean(record.listing) || !record.source;
+  if (!source.hidden) { source.href = record.source; source.textContent = "Release reference"; }
+  else source.removeAttribute("href");
   detail.showModal();
 }
 

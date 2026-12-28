@@ -33,3 +33,7 @@ Peter requests keeping https://peterbonos.com/records/ updated when the collecti
 - For each uniquely verified current moments_last sale copy matching the sheet, replace its release/search URL in the URL column with the canonical `https://www.discogs.com/sell/item/LISTING_ID` URL. Preserve the previous URL and verified release ID in a cell note for future matching. Existing sale URLs should use this canonical form, without tracking parameters.
 - Exact release IDs or existing sale listing IDs authorize automatic replacement. A search URL/title match alone does not establish the pressing; request confirmation when uncertain, and retain the current URL with a note describing the candidate.
 - Keep sale URLs synchronized with current inventory and the website's separate Buy-this-copy link. Preserve concurrent sheet changes and never overwrite unrelated cells.
+
+## Public purchase-link priority (authorized 2026-12-27)
+
+- On the Keith collection, record details, request/search and Moments Last Virtual Record Store pages, show the seller's exact verified `discogs_sale_url` (or the store's exact verified listing URL) as the Discogs purchase destination whenever available. Keep generic release references in catalog data for pressing identification, but show a clearly labeled release-reference link only when there is no verified sale link for that copy. Do not replace internal detail/request navigation with external links or substitute another seller's copy.
